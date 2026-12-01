@@ -1148,7 +1148,7 @@ html .platform-card.recommended.lg-surface {
 @media (max-width: 520px) {
   html .platform-card.recommended.lg-surface { --lg-panel-radius: 22px; }
 }
-.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) {
+.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]):not([hidden]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;

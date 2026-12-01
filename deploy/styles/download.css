@@ -1148,7 +1148,7 @@ html .platform-card.recommended.lg-surface {
 @media (max-width: 520px) {
   html .platform-card.recommended.lg-surface { --lg-panel-radius: 22px; }
 }
-.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) {
+.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]):not([hidden]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1158,3 +1158,33 @@ html .platform-card.recommended.lg-surface {
 .download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):hover {
   filter: brightness(1.04);
 }
+
+/* device-aware download presentation */
+/*
+ * Canonical layout lives in styles/download.css. This deploy patch only guards
+ * narrow-width overflow of the download controls.
+ */
+@media (max-width: 760px) {
+  .platform-card .download-btn,
+  .platform-card .download-btn:not([hidden]),
+  .sha256:not([hidden]) {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .platform-card,
+  .platform-card.recommended {
+    padding-inline: 16px !important;
+  }
+
+  .download-btn.lg-surface,
+  .platform-card .download-btn,
+  .platform-card .download-btn:not([hidden]),
+  .sha256:not([hidden]) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+
