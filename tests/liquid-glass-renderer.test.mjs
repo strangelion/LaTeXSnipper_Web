@@ -60,3 +60,13 @@ test('GPU regional copies and explicit composition controls are present',()=>{
  assert.match(js,/pass=begin\('load'\)/);assert.match(js,/shapeDistance/);
  for(const mode of ['stack','overlay','merge']) assert.ok(page.includes('value="'+mode+'"'));
 });
+test('rotated surfaces preserve AABB for clipping and pack unrotated shape with angle',()=>{
+ const angle=-2.5*Math.PI/180;
+ const plan=planComposition([{rect:{x:10,y:10,w:210,h:110},shapeRect:{x:15,y:15,w:200,h:100},angle,m:material(),c:{mode:'stack',zIndex:2}}]);
+ assert.equal(plan.surfaces.length,1);
+ assert.equal(plan.surfaces[0].angle,angle);
+ assert.deepEqual(plan.surfaces[0].shapes[0].rect,{x:15,y:15,w:200,h:100});
+ const a=pack({cssW:400,cssH:300,w:400,h:300},plan.surfaces[0].rect,plan.surfaces[0].m,plan.surfaces[0]);
+ assert.ok(Math.abs(a[8]-angle)<1e-6);
+ assert.deepEqual([...a.slice(24,28)],[15,15,200,100]);
+});

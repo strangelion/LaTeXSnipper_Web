@@ -307,7 +307,7 @@
   z-index: 2;
   padding: 32px;
   border-radius: 22px;
-  transform: rotate(-1.2deg);
+  transform: rotate(-2.5deg);
   animation: formula-sheet-float 7s ease-in-out infinite;
 }
 
@@ -2459,19 +2459,15 @@
   }
 }
 
-/* Production optics preserves the existing DOM layout and mascot. The shared
-   SDF is axis-aligned: retain vertical float but not card rotation when active. */
+/* Production optics preserves the existing DOM layout, mascot, and rotated float:
+   the GPU SDF transforms each shape by its live CSS rotation angle. */
 .hero-visual.site-glass-scene > .glass-render-layer { z-index: 4; }
 .hero-visual.site-glass-scene > .hero-math-layer { z-index: 5; }
-.hero-visual[data-lg-gpu-preparing="true"] .formula-sheet {
-  transform: translateY(0);
-  animation-name: site-glass-sheet-float;
-}
-@keyframes site-glass-sheet-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
 
 /* Avoid a DOM shadow or rectangular host clip duplicating the shader boundary. */
 .hero-visual .formula-sheet { box-shadow: none; }
 .hero-visual[data-lg-gpu-ready="true"] .format-node.lg-gpu-surface { box-shadow: none; }
+.hero-visual .formula-source {
+  border: 1px solid color-mix(in srgb, var(--ls-blue) 18%, var(--site-glass-edge));
+  background: color-mix(in srgb, var(--ls-blue-soft) 44%, transparent);
+}

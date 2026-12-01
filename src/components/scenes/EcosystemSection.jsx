@@ -133,8 +133,8 @@ export default function EcosystemSection() {
             >
               LaTeXSnipper Lite
             </a>
-            （Rust + Tauri，安装包约 12 MB，OCR 模型按需下载）与合作计划
-            <a href="/download.html#visualtex">VisualTeX</a>
+            （Rust + Tauri，安装包约 12 MB，OCR 模型按需下载）与合作项目
+            <a href="/download.html#textype">TexType</a>
             可在下载页一并查看。
           </p>
         </div>

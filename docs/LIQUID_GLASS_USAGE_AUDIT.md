@@ -60,13 +60,13 @@ Lab 新增模式、融合半径、置顶与重叠演示，透镜及面板均支�
 
 首页 HeroSection 的公式板、LaTeX/Typst/OMML 标签与 FinalCta 的粒子背景面板接入 `useSiteGlassScene` / `public/js/site-glass.js`；每个可见场景复用一个光学 renderer。GPU 参数读取实际 CSS 圆角及 --lg-* 材质变量，不修改 DOM 布局。公式板与标签为 stack，独立保留各自的半径、模糊、厚度、色散及染色；CTA 面板单独配置。轴对齐的圆角矩形/胶囊支持 GPU，非均匀/椭圆圆角或超出场景边界保留 CSS。GPU 成功首帧后隐藏对应 CSS backdrop/optics，失败立即恢复；前景内容、原生交互和层级不变。
 
-背景提供器只绘制已知装饰层：首屏 Three.js 渲染完成时的 canvas、主题颜色及渐变近似、同源 mascot 图片的 contain 与底部 mask；CTA 使用现有粒子 Canvas 2D、主题底色与径向遮罩。CSS 的所有伪元素、滤镜与其他 DOM 并未被完整捕获，因此不是对整页的像素级复制。无每帧 DOM 截图或 CPU 像素读回；动态背景更新上限约 30 FPS，源纹理分辨率及面积有限，离屏/隐藏释放 GPU 资源，移动设备 medium 画质，省流量及减少透明度偏好保留 CSS。首屏 GPU 模式保留纵向浮动但禁用旋转以匹配当前轴对齐 SDF。
+背景提供器只绘制已知装饰层：首屏 Three.js 渲染完成时的 canvas、主题颜色及渐变近似、同源 mascot 图片的 contain 与底部 mask；CTA 使用现有粒子 Canvas 2D、主题底色与径向遮罩。CSS 的所有伪元素、滤镜与其他 DOM 并未被完整捕获，因此不是对整页的像素级复制。无每帧 DOM 截图或 CPU 像素读回；动态背景更新上限约 30 FPS，源纹理分辨率及面积有限，离屏/隐藏释放 GPU 资源，移动设备 medium 画质，省流量及减少透明度偏好保留 CSS。GPU SDF 已支持实时读取元素 CSS 2D 旋转矩阵（`shapeRect` + `angle`），首屏公式板恢复倾斜浮动（`-2.5deg` ↔ `-1.6deg`）并与 GPU 折射边界精确对齐。
 
 `data-lg-gpu-state` 和 `data-glass-backend` 用于浏览器诊断，主站 root `data-liquid-engine` 只报告实际 CSS 路径，不再以 URL filter 解析能力冒充 SVG 位移。浏览器/WebView 真机渲染与对比仍需验证。
 
 ## 生产材质视觉回归修复
 
-修复用户反馈的首屏公式板和格式标签白板化、面板四角直角暗块以及下载主按钮缺乏对比度。Hero 公式板使用较低染色（.16）、3px 模糊与独立边缘折射；标签使用 .20 染色、1.5px 模糊，CTA 使用 .34 染色。实际观感仍取决于背景和浏览器。两种 GPU Shader 使用相同的方向性明暗边缘模型：将边缘 Fresnel 反射严格衰减到平坦内部（消除 SDF 中轴线在暗色面板上的明暗断层）、将模糊采样升级为 9-tap 圆形核并加入 2px 物理轮廓高光。移除面板宿主矩形 clip-path 与外部阴影，保留原生圆角溢出裁剪；GPU 活跃表面不叠加 DOM 阴影。下载推荐卡采用单独低模糊材质，主操作按钮保持可读的实体品牌色底与对应主题前景色，禁用重复 backdrop filter，不改变下载链接逻辑。源场景缓存限于既有区域与分辨率预算；普通布局刷新不会主动丢弃最近的 Three.js 背景。
+修复用户反馈的首屏公式板和格式标签白板化、面板四角直角暗块以及下载主按钮缺乏对比度。Hero 公式板默认采用低染色（.16）、1.5px 低模糊与独立边缘折射；标签采用 .20 染色与 0.8px 低模糊，浅色模式下进一步降低染色（.065 / .09）并结合折射背景微提亮、2.2px 边缘高光与斜向晶面光泽呈现通透质感；CTA 采用 .34 染色。实际观感仍取决于背景和浏览器。两种 GPU Shader 使用相同的方向性明暗边缘模型：将边缘 Fresnel 反射严格衰减到平坦内部（消除 SDF 中轴线在暗色面板上的明暗断层）、将模糊采样升级为 9-tap 圆形核并加入物理轮廓高光与 2D 旋转 SDF 支持。移除面板宿主矩形 clip-path 与外部阴影，保留原生圆角溢出裁剪；GPU 活跃表面不叠加 DOM 阴影。下载推荐卡采用单独低模糊材质，主操作按钮保持可读的实体品牌色底与对应主题前景色，禁用重复 backdrop filter，不改变下载链接逻辑。源场景缓存限于既有区域与分辨率预算；普通布局刷新不会主动丢弃最近的 Three.js 背景。
 
 ### 页面控件接入扩展
 - **首页**：Hero 主次 CTA、Transform 分段格式切换条与复制按钮、Workspace / Ecosystem / FinalCta 嵌套操作按钮、MathPlayground 展开/重置按钮、`BackToTop` 悬浮返回顶部按钮统一接入 `LiquidGlassSurface`（嵌套控件全部标记 `data-lg-inset` 与 `composition="overlay"`，避免重复 backdrop 模糊）。
