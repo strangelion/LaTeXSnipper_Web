@@ -1132,3 +1132,29 @@ html.star-invite-locked {
   overflow: hidden;
   padding-right: var(--star-invite-scrollbar, 0px);
 }
+
+/* Download recommendation is a readable card, not an opaque navigation sheet.
+   Its own actual corner radius controls both decorative child layers. */
+html .platform-card.recommended.lg-surface {
+  --lg-panel-radius: var(--site-radius-lg, 26px);
+  --lg-blur: 6px;
+  --lg-tint-base: var(--site-glass-solid);
+  --lg-tint-strength: 38%;
+  --lg-tint-falloff: 24%;
+  --lg-rim-strength: .54;
+  --lg-shadow-strength: 0;
+  box-shadow: none;
+}
+@media (max-width: 520px) {
+  html .platform-card.recommended.lg-surface { --lg-panel-radius: 22px; }
+}
+.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--site-blue-ink, #fff);
+}
+.download-btn.lg-surface[data-lg-action="primary"][hidden] { display: none; }
+.download-btn.lg-surface[data-lg-action="primary"]:not(.disabled):hover {
+  filter: brightness(1.04);
+}

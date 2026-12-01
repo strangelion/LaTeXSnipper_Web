@@ -2471,3 +2471,7 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
+
+/* Avoid a DOM shadow or rectangular host clip duplicating the shader boundary. */
+.hero-visual .formula-sheet { box-shadow: none; }
+.hero-visual[data-lg-gpu-ready="true"] .format-node.lg-gpu-surface { box-shadow: none; }

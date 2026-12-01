@@ -72,10 +72,10 @@ function drawParticles(ctx,scratch,canvas,bounds,scale){
 }
 
 export function mountSiteGlassScene(host,{kind}){
- let renderer=null,disposed=false,visible=false,failed=false,frameId=0,lastPaint=-Infinity,lastLive=-Infinity,lastGeometry=-Infinity,lastParticle=null;
+ let renderer=null,disposed=false,visible=false,failed=false,frameId=0,lastPaint=-Infinity,lastLive=-Infinity,lastGeometry=-Infinity,lastParticle=null,lastWorld=null;
  let handles=new Map();
- const source=document.createElement('canvas'),scratch=document.createElement('canvas');
- source.width=source.height=scratch.width=scratch.height=1;
+ const source=document.createElement('canvas'),scratch=document.createElement('canvas'),worldFrame=document.createElement('canvas');
+ source.width=source.height=scratch.width=scratch.height=worldFrame.width=worldFrame.height=1;
  const ctx=source.getContext('2d',{alpha:false});
  if(!ctx||!scratch.getContext('2d')||!globalThis.IntersectionObserver||!globalThis.ResizeObserver){host.dataset.lgGpuState='css-unavailable';return {frame(){},destroy(){delete host.dataset.lgGpuState;}};}
  const compact=matchMedia('(max-width: 720px)'),transparency=matchMedia('(prefers-reduced-transparency: reduce)'),motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,7 +93,17 @@ export function mountSiteGlassScene(host,{kind}){
   ctx.fillStyle=style.getPropertyValue('--ls-bg').trim()||'#f5f7fb';ctx.fillRect(0,0,bounds.width,bounds.height);
   if(kind==='hero'){
    paintHeroBase(ctx,host,bounds,style);
-   if(canvas)drawCanvasLayer(ctx,canvas,bounds,finite(parseFloat(getComputedStyle(canvas.parentElement).opacity),.55));
+   if(canvas){
+    const r=localRect(canvas,bounds),alpha=finite(parseFloat(getComputedStyle(canvas.parentElement).opacity),.55);
+    if(r.w>0&&r.h>0){
+     // Cache a cropped scene at the bounded source resolution, not a full
+     // framebuffer or a DOM screenshot. It remains valid after Three clears.
+     if(worldFrame.width!==w||worldFrame.height!==h){worldFrame.width=w;worldFrame.height=h;}
+     const wc=worldFrame.getContext('2d');wc.setTransform(w/bounds.width,0,0,h/bounds.height,0,0);wc.clearRect(0,0,bounds.width,bounds.height);
+     drawCanvasLayer(wc,canvas,bounds,alpha);lastWorld={width:w,height:h};
+    }
+   }
+   if(lastWorld&&lastWorld.width===w&&lastWorld.height===h)ctx.drawImage(worldFrame,0,0,bounds.width,bounds.height);
    // The DOM mascot stays visible outside the glass; sample its authored image and mask.
    drawMascot(ctx,scratch,host,bounds,w/bounds.width);
   }else if(kind==='cta'){drawParticles(ctx,scratch,canvas||lastParticle||host.closest('section')?.querySelector('[data-lg-backdrop] canvas'),bounds,w/bounds.width);}
@@ -119,7 +129,7 @@ export function mountSiteGlassScene(host,{kind}){
  function stop(){
   cancelAnimationFrame(frameId);frameId=0;restoreReady();delete host.dataset.lgGpuPreparing;
   renderer?.destroy();renderer=null;handles.clear();delete host.dataset.glassBackend;
-  source.width=source.height=scratch.width=scratch.height=1;lastParticle=null;lastPaint=lastLive=lastGeometry=-Infinity;
+  source.width=source.height=scratch.width=scratch.height=worldFrame.width=worldFrame.height=1;lastParticle=null;lastWorld=null;lastPaint=lastLive=lastGeometry=-Infinity;
  }
  function animation(now){
   frameId=0;

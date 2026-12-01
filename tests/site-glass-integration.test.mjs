@@ -35,3 +35,18 @@ test('actual production scenes use guarded GPU enhancement and preserve native c
  assert.match(renderer,/preserveLayout\?'lg-gpu-surface':'glass-surface'/);
  assert.match(read('scripts/assemble-deploy.mjs'),/js\/site-glass\.js/);
 });
+
+test('production material contrast and corner clipping do not regress',()=>{
+ const css=read('styles/liquid-glass.css'),download=read('styles/download.css');
+ const formula=css.match(/html \.site-glass-scene \[data-lg-gpu-role="formula"\] \{([^}]+)\}/)?.[1]||'';
+ const badge=css.match(/html \.site-glass-scene \[data-lg-gpu-role="badge"\] \{([^}]+)\}/)?.[1]||'';
+ assert.match(formula,/--lg-gpu-tint:\s*\.16/);
+ assert.match(badge,/--lg-gpu-tint:\s*\.20/);
+ assert.doesNotMatch(css,/\.lg-surface--panel\s*\{[^}]*clip-path:\s*(?:border-box|inset)/);
+ assert.match(css,/\.lg-surface\[data-lg-action="primary"\]:not\(\.disabled\):not\(\[aria-disabled="true"\]\)\s*\{[^}]*background-color:\s*var\(--site-blue,/);
+ assert.match(css,/\.lg-gpu-surface\s*\{[^}]*box-shadow:\s*none/);
+ assert.match(download,/download-btn\.lg-surface\[data-lg-action="primary"\]\[hidden\]\s*\{\s*display:\s*none/);
+ const shader=read('public/js/liquid-glass-renderer.js');
+ assert.match(shader,/float shade=clamp/);
+ assert.match(shader,/let shade=clamp/);
+});

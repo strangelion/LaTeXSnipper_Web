@@ -146,9 +146,10 @@
 }
 
 .lg-surface--panel {
-  /* Clip composited glass layers and their corner artifacts to the rounded panel.
-     Panels use inner optical depth instead of an external elevation shadow. */
-  clip-path: inset(0 round var(--lg-panel-radius, var(--site-radius-md, 18px))) !important;
+  /* Round the actual painting layers, not a rectangular clip of the whole host.
+     Keep panel elevation inside the optical boundary. */
+  box-shadow: none;
+  border-radius: var(--lg-panel-radius, var(--site-radius-md, 18px));
   --lg-blur: 20px;
   --lg-tint-strength: 92%;
   --lg-tint-falloff: 86%;
@@ -636,10 +637,12 @@ html[data-theme="dark"] .lg-surface {
 .lg-surface[data-lg-composition="merge"] { --lg-composition: merge; }
 .lg-surface[data-lg-inset] { --lg-composition: overlay; }
 
-/* Use actual border-box corner geometry instead of imposing the generic
-   panel radius on a panel with a different responsive border-radius. */
-@supports (clip-path: border-box) {
-  .lg-surface--panel { clip-path: border-box !important; }
+/* Rounded overflow is shared by the backdrop and optics; avoid a host-level
+   clip-path, which can form a backdrop root and clip shadows into square notches. */
+.lg-surface--panel > .lg-backdrop,
+.lg-surface--panel > .lg-optics {
+  border-radius: inherit;
+  overflow: hidden;
 }
 
 /* Only opt-in scene surfaces are rendered by GPU. Site layout, stacking,
@@ -650,6 +653,8 @@ html[data-theme="dark"] .lg-surface {
 }
 .site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface {
   border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 .site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface > .lg-backdrop,
 .site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface > .lg-optics {
@@ -660,33 +665,36 @@ html[data-theme="dark"] .lg-surface {
 /* The hero formula and badges overlap as separate optical layers. Never
    merge unrelated controls automatically. Keep their text readable. */
 html .site-glass-scene [data-lg-gpu-role="formula"] {
-  --lg-blur: 5px;
-  --lg-gpu-bevel: 18;
-  --lg-gpu-refraction: 16;
-  --lg-gpu-tint: .70;
+  --lg-blur: 3px;
+  --lg-gpu-bevel: 20;
+  --lg-gpu-refraction: 24;
+  --lg-gpu-rim: .76;
+  --lg-gpu-dispersion: .035;
+  --lg-gpu-tint: .16;
   --lg-tint-base: var(--site-glass-solid);
-  --lg-tint-strength: 70%;
-  --lg-tint-falloff: 64%;
+  --lg-tint-strength: 24%;
+  --lg-tint-falloff: 12%;
 }
 html .site-glass-scene [data-lg-gpu-role="badge"] {
-  --lg-blur: 2px;
-  --lg-gpu-bevel: 10;
-  --lg-gpu-refraction: 15;
+  --lg-blur: 1.5px;
+  --lg-gpu-bevel: 12;
+  --lg-gpu-refraction: 18;
+  --lg-gpu-rim: .70;
   --lg-gpu-dispersion: .035;
-  --lg-gpu-tint: .50;
+  --lg-gpu-tint: .20;
   --lg-tint-base: var(--site-glass-solid);
-  --lg-tint-strength: 50%;
-  --lg-tint-falloff: 42%;
+  --lg-tint-strength: 28%;
+  --lg-tint-falloff: 14%;
 }
 html .site-glass-scene [data-lg-gpu-role="cta"] {
   --lg-blur: 9px;
   --lg-gpu-bevel: 20;
   --lg-gpu-refraction: 9;
   --lg-gpu-dispersion: .015;
-  --lg-gpu-tint: .82;
+  --lg-gpu-tint: .34;
   --lg-tint-base: var(--site-glass-solid);
-  --lg-tint-strength: 82%;
-  --lg-tint-falloff: 76%;
+  --lg-tint-strength: 42%;
+  --lg-tint-falloff: 28%;
 }
 @media (max-width: 720px) {
   html .site-glass-scene [data-lg-gpu-role="formula"] { --lg-gpu-bevel: 13; --lg-gpu-refraction: 12; }
@@ -706,4 +714,41 @@ html .site-glass-scene [data-lg-gpu-role="cta"] {
 .lg-surface[data-lg-composition="merge"] > .lg-optics > .lg-rim {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* Action paint is a readability contract, independent of backdrop support.
+   Only decorative optics may be transparent: never the blue base or text. */
+.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) {
+  --lg-composition: overlay;
+  color: var(--site-blue-ink, #fff);
+  background-color: var(--site-blue, #2563eb);
+  background-image: linear-gradient(145deg, var(--site-blue, #2563eb), var(--site-blue-strong, #1d4ed8));
+  border-color: var(--site-blue-strong, #1d4ed8);
+}
+.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) > .lg-backdrop {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.lg-surface[data-lg-action="primary"] > .lg-optics {
+  opacity: .32;
+}
+.lg-surface[data-lg-action="primary"] > .lg-optics > .lg-rim {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.lg-surface[data-lg-action="primary"]:not(.disabled):not([aria-disabled="true"]) > .lg-content {
+  color: var(--site-blue-ink, #fff);
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke-width: 0;
+  text-shadow: none;
+}
+.lg-surface[data-lg-action="primary"]:focus-visible {
+  outline: 2px solid var(--site-blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-glass-scene [data-lg-gpu-role] > .lg-backdrop {
+    background: var(--site-bg-elevated) !important;
+  }
 }
