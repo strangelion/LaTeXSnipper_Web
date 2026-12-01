@@ -35,7 +35,14 @@ export default function TransformSection() {
           <h2 id="transform-title">一种数学结构，多种表达方式。</h2>
           <p>Core 3 支持 19 种输入与 14 种输出（含 AsciiMath / UnicodeMath），Desktop 内置 20 种导出直通论文与 Office 工作流。</p>
         </header>
-        <div className={styles.formatTabs} data-reveal="fade" role="tablist" aria-label="选择格式示例">
+        <LiquidGlassSurface
+          className={styles.formatTabs}
+          thickness="control"
+          interactive
+          data-reveal="fade"
+          role="tablist"
+          aria-label="选择格式示例"
+        >
           {conversionFormats.map((format) => (
             <button
               className={styles.formatButton}
@@ -53,7 +60,7 @@ export default function TransformSection() {
               {format.label}
             </button>
           ))}
-        </div>
+        </LiquidGlassSurface>
         <div className={styles.transformLayout} data-reveal="scale">
           <SemanticGraph
             variant="conversion"
@@ -75,14 +82,19 @@ export default function TransformSection() {
             <p>{selectedFormat.description}</p>
             <code className={styles.codeBlock}>{selectedFormat.code}</code>
             <div className={styles.copyRow}>
-              <button
-                className={styles.copyButton}
+              <LiquidGlassSurface
+                as="button"
+                contentAs="span"
+                thickness="control"
+                interactive
+                data-lg-inset
                 data-lg-action="primary"
+                className={styles.copyButton}
                 type="button"
                 onClick={handleCopy}
               >
                 复制示例
-              </button>
+              </LiquidGlassSurface>
               <p className={styles.copyStatus} aria-live="polite">{copyStatus}</p>
             </div>
           </LiquidGlassSurface>

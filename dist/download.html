@@ -48,16 +48,20 @@
     </div>
     <p class="download-eyebrow">DOWNLOADS &amp; ECOSYSTEM</p>
     <h1 class="download-title">下载 LaTeXSnipper</h1>
-    <p class="download-sub">下载 SakuraMathcraft 维护的 Desktop <span data-release-label>v3.3.0 LTS</span>，或前往其他生态项目</p>
+    <p class="download-sub">下载 SakuraMathcraft 维护的 Desktop <span data-release-label>v3.4.0 LTS</span>，或前往其他生态项目</p>
 
     <div class="release-picker" id="releasePicker" hidden>
       <span class="release-picker__label" id="releasePickerLabel">选择 Desktop 版本</span>
       <details class="release-picker__menu">
-        <summary class="release-picker__trigger" aria-labelledby="releasePickerLabel releaseVersionTrigger">
+        <summary class="release-picker__trigger" data-lg-surface="control" data-lg-interactive="true" aria-labelledby="releasePickerLabel releaseVersionTrigger">
           <span class="release-picker__trigger-text" id="releaseVersionTrigger">选择版本</span>
           <svg class="release-picker__caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
-        <div class="release-picker__panel" id="releaseVersionPanel" role="listbox" aria-labelledby="releasePickerLabel"></div>
+        <div class="release-picker__panel lg-surface lg-surface--floating" data-lg-composition="stack">
+          <span class="lg-backdrop" aria-hidden="true"></span>
+          <span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span>
+          <div class="lg-content release-picker__options" id="releaseVersionPanel" role="listbox" aria-labelledby="releasePickerLabel"></div>
+        </div>
       </details>
       <p class="release-picker__note" id="releaseVersionNote" hidden></p>
     </div>
@@ -228,7 +232,7 @@
       <h2 id="projectBoundaryTitle">生态仓库与项目归属</h2>
       <p>以下七个项目分别独立维护和授权：Desktop 内置的 Word/PowerPoint VSTO 插件、基于 Tauri 2.0 的独立 LaTeXSnipper Office 套件、以及零外部依赖的 Obsidian Formula Library 分别属于不同仓库。</p>
       <div class="project-links">
-        <a href="https://github.com/SakuraMathcraft/LaTeXSnipper" target="_blank" rel="noopener"><strong>LaTeXSnipper Desktop</strong><span>v3.3.0 LTS · SakuraMathcraft · GPL-3.0</span></a>
+        <a href="https://github.com/SakuraMathcraft/LaTeXSnipper" target="_blank" rel="noopener"><strong>LaTeXSnipper Desktop</strong><span>v3.4.0 LTS · SakuraMathcraft · GPL-3.0</span></a>
         <a href="https://github.com/strangelion/LaTeXSnipper-Office" target="_blank" rel="noopener"><strong>LaTeXSnipper Office</strong><span>v1.7.2 · strangelion · AGPL-3.0</span></a>
         <a href="https://github.com/strangelion/LaTeXSnipper_mobile" target="_blank" rel="noopener"><strong>LaTeXSnipper Mobile</strong><span>v1.3.1 · strangelion · AGPL-3.0</span></a>
         <a href="https://github.com/strangelion/latexsnipper-core" target="_blank" rel="noopener"><strong>latexsnipper-core</strong><span>v3.2.1 · strangelion · AGPL-3.0</span></a>

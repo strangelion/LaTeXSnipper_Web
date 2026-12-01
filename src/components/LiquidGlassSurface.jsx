@@ -11,8 +11,10 @@ export default function LiquidGlassSurface({
   style,
   ...props
 }) {
-  // Phrasing-only hosts (button, span) must not receive flow content inside.
-  const ContentTag = contentAs || (Tag === 'span' ? 'span' : 'div');
+  // Phrasing-only hosts (button, a, summary, span) must not receive flow content inside.
+  const ContentTag =
+    contentAs ||
+    (Tag === 'span' || Tag === 'button' || Tag === 'a' || Tag === 'summary' ? 'span' : 'div');
 
   return (
     <Tag

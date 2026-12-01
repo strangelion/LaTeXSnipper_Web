@@ -53,11 +53,15 @@
     <div class="release-picker" id="releasePicker" hidden>
       <span class="release-picker__label" id="releasePickerLabel">选择 Desktop 版本</span>
       <details class="release-picker__menu">
-        <summary class="release-picker__trigger" aria-labelledby="releasePickerLabel releaseVersionTrigger">
+        <summary class="release-picker__trigger" data-lg-surface="control" data-lg-interactive="true" aria-labelledby="releasePickerLabel releaseVersionTrigger">
           <span class="release-picker__trigger-text" id="releaseVersionTrigger">选择版本</span>
           <svg class="release-picker__caret" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
-        <div class="release-picker__panel" id="releaseVersionPanel" role="listbox" aria-labelledby="releasePickerLabel"></div>
+        <div class="release-picker__panel lg-surface lg-surface--floating" data-lg-composition="stack">
+          <span class="lg-backdrop" aria-hidden="true"></span>
+          <span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span>
+          <div class="lg-content release-picker__options" id="releaseVersionPanel" role="listbox" aria-labelledby="releasePickerLabel"></div>
+        </div>
       </details>
       <p class="release-picker__note" id="releaseVersionNote" hidden></p>
     </div>

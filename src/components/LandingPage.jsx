@@ -316,12 +316,8 @@ function HeroSection({ counters }) {
             从截图、图片、PDF 与手写输入开始，识别、理解并转入你的数学工作流。
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/download.html">
-              下载 LaTeXSnipper
-            </a>
-            <a className="button button-secondary" href="/ocr.html">
-              在线识别
-            </a>
+            <LiquidGlassSurface as="a" thickness="control" interactive data-lg-action="primary" className="button button-primary" href="/download.html">下载 LaTeXSnipper</LiquidGlassSurface>
+            <LiquidGlassSurface as="a" thickness="control" interactive className="button button-secondary" href="/ocr.html">在线识别</LiquidGlassSurface>
             <HeroCounters counters={counters} />
           </div>
           <ul className="hero-highlights" aria-label="核心能力概览">

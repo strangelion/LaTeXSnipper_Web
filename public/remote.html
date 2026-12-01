@@ -123,7 +123,7 @@
             <label for="remoteKey">访问凭据</label>
             <div class="remote-input-row">
               <input type="password" id="remoteKey" name="remoteKey" autocomplete="off" spellcheck="false" placeholder="本机连接文件自动填写，远程请粘贴访问密钥">
-              <button class="remote-mini-button" type="button" id="toggleKeyBtn" aria-pressed="false">显示</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="toggleKeyBtn" aria-pressed="false">显示</button>
             </div>
             <p class="remote-hint">本机会话 token 每次启动都会轮换；远程访问密钥则由桌面端单独生成。</p>
           </div>
@@ -132,8 +132,8 @@
             <span>仅在私人设备上记住地址和密钥</span>
           </label>
           <div class="remote-form-actions">
-            <button class="remote-button remote-button--primary" type="submit" id="testBtn">连接桌面版</button>
-            <button class="remote-button" type="button" id="clearBtn">清除本机记录</button>
+            <button class="remote-button remote-button--primary" data-lg-surface="control" data-lg-inset data-lg-action="primary" data-lg-interactive="true" type="submit" id="testBtn">连接桌面版</button>
+            <button class="remote-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="clearBtn">清除本机记录</button>
           </div>
         </form>
         <div class="remote-status remote-status--connection" id="connectStatus" data-tone="idle" role="status" aria-live="polite">
@@ -158,11 +158,11 @@
           <div class="remote-source-picker" aria-labelledby="remoteSourceHeading">
             <p class="remote-source-heading" id="remoteSourceHeading">输入方式</p>
             <div class="remote-source-actions">
-              <button class="remote-mini-button" type="button" id="selectFileBtn">选择图片</button>
-              <button class="remote-mini-button" type="button" id="cameraBtn">拍照或相册</button>
-              <button class="remote-mini-button" type="button" id="pasteBtn" hidden>粘贴截图</button>
-              <button class="remote-mini-button" type="button" id="screenBtn" hidden>截取屏幕</button>
-              <button class="remote-mini-button" type="button" id="drawingBtn">打开画板</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="selectFileBtn">选择图片</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="cameraBtn">拍照或相册</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="pasteBtn" hidden>粘贴截图</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="screenBtn" hidden>截取屏幕</button>
+              <button class="remote-mini-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="drawingBtn">打开画板</button>
             </div>
             <p class="remote-source-note" id="browserFeatures" role="status"></p>
           </div>
@@ -189,8 +189,8 @@
           </div>
           <p class="remote-hint" id="backendHint">后端列表来自桌面端当前的配置和你的授权范围。</p>
           <div class="remote-form-actions">
-            <button class="remote-button remote-button--primary" type="submit" id="submitBtn" disabled>开始识别</button>
-            <button class="remote-button" type="button" id="cancelJobBtn" hidden>取消作业</button>
+            <button class="remote-button remote-button--primary" data-lg-surface="control" data-lg-inset data-lg-action="primary" data-lg-interactive="true" type="submit" id="submitBtn" disabled>开始识别</button>
+            <button class="remote-button" data-lg-surface="control" data-lg-inset data-lg-interactive="true" type="button" id="cancelJobBtn" hidden>取消作业</button>
           </div>
         </form>
 

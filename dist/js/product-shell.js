@@ -47,7 +47,12 @@
     optics.className = 'lg-optics';
     optics.setAttribute('aria-hidden', 'true');
     optics.innerHTML = '<span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span>';
-    const content = document.createElement(element.tagName === 'SPAN' ? 'span' : 'div');
+    const phrasingHost =
+      element.tagName === 'SPAN' ||
+      element.tagName === 'BUTTON' ||
+      element.tagName === 'A' ||
+      element.tagName === 'SUMMARY';
+    const content = document.createElement(phrasingHost ? 'span' : 'div');
     content.className = 'lg-content';
     while (element.firstChild) content.appendChild(element.firstChild);
     element.append(backdrop, optics, content);
@@ -57,20 +62,19 @@
   }
 
   function selectLiquidEngine() {
-    const chromium = /(?:Chrome|Chromium|Edg)\//.test(navigator.userAgent) && !/(?:Firefox|FxiOS)\//.test(navigator.userAgent);
-    const referenceParsed = CSS.supports('backdrop-filter', 'url("#liquid-backdrop-refraction") blur(1px)')
-      || CSS.supports('-webkit-backdrop-filter', 'url("#liquid-backdrop-refraction") blur(1px)');
-    const refractionDisabled = root.getAttribute('data-lg-refraction') === 'off';
-    const enhanced = !refractionDisabled && chromium && referenceParsed;
-    root.setAttribute('data-liquid-engine', enhanced ? 'svg-backdrop-refraction' : 'optical-fallback');
-    root.setAttribute('data-lg-backdrop-supported', String(CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
-    root.setAttribute('data-lg-svg-reference-enabled', String(enhanced));
+    const supported = typeof CSS !== 'undefined' && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'));
+    // URL filter parsing does not prove actual DOM displacement. Report only the
+    // backdrop path that the shared stylesheet uses. GPU scenes report locally.
+    root.setAttribute('data-liquid-engine', supported ? 'css-backdrop' : 'css-opaque');
+    root.setAttribute('data-lg-backdrop-supported', String(supported));
+    root.setAttribute('data-lg-svg-reference-enabled', 'false');
   }
 
   function syncMobileNavigationMaterials() {
     document.querySelectorAll('[data-lg-mobile-panel]').forEach((navigation) => {
       navigation.classList.toggle('lg-surface', mobileNavigationQuery.matches);
       navigation.classList.toggle('lg-surface--panel', mobileNavigationQuery.matches);
+      navigation.dataset.lgComposition = 'stack';
     });
   }
 

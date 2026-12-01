@@ -93,23 +93,32 @@ export default function EcosystemSection() {
               <span className={styles.ecosystemRepository}>{activeNode.repository}</span>
               <div className={styles.ecosystemActions}>
                 {activeNode.siteRoute && (
-                  <a
-                    className={styles.ecosystemBtnPrimary}
+                  <LiquidGlassSurface
+                    as="a"
+                    contentAs="span"
+                    thickness="control"
+                    interactive
+                    data-lg-inset
                     data-lg-action="primary"
+                    className={styles.ecosystemBtnPrimary}
                     href={activeNode.siteRoute}
                   >
                     {activeNode.siteLabel}
-                  </a>
+                  </LiquidGlassSurface>
                 )}
-                <a
+                <LiquidGlassSurface
+                  as="a"
+                  contentAs="span"
+                  thickness="control"
+                  interactive
+                  data-lg-inset
                   className={styles.ecosystemBtnGhost}
-                  data-lg-solid
                   href={activeNode.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   GitHub 仓库
-                </a>
+                </LiquidGlassSurface>
               </div>
             </div>
           </LiquidGlassSurface>

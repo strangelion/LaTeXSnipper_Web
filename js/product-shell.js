@@ -47,7 +47,12 @@
     optics.className = 'lg-optics';
     optics.setAttribute('aria-hidden', 'true');
     optics.innerHTML = '<span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span>';
-    const content = document.createElement(element.tagName === 'SPAN' ? 'span' : 'div');
+    const phrasingHost =
+      element.tagName === 'SPAN' ||
+      element.tagName === 'BUTTON' ||
+      element.tagName === 'A' ||
+      element.tagName === 'SUMMARY';
+    const content = document.createElement(phrasingHost ? 'span' : 'div');
     content.className = 'lg-content';
     while (element.firstChild) content.appendChild(element.firstChild);
     element.append(backdrop, optics, content);

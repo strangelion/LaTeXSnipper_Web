@@ -104,7 +104,7 @@
       <div class="drop-help">Win+Shift+S 截图后在此页面按 Ctrl+V 即可识别 · 支持上传 PDF（最多 100 页）逐页识别<br>网页端基于 Core WASM 提供单公式本地推理，整页排版与批量工作流见桌面客户端</div>
     </div>
     <img id="preview" style="display:none;" alt="预览">
-    <button class="cam-trigger-btn lg-surface lg-surface--control" data-lg-interactive="true" id="camTrigger" type="button"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">
+    <button class="cam-trigger-btn lg-surface lg-surface--control" data-lg-inset data-lg-interactive="true" id="camTrigger" type="button"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       拍照识别
     </span></button>
@@ -119,7 +119,7 @@
       <button class="cam-btn cam-close" id="camClose">关闭</button>
     </div></div>
     <div class="cam-actions lg-surface lg-surface--floating" id="camCropActions" style="display:none;"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content">
-      <div class="cam-segmented lg-surface lg-surface--control"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content">
+      <div class="cam-segmented lg-surface lg-surface--control" data-lg-inset><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content">
         <button class="cam-seg-btn active" id="camCropModeRect">矩形框选</button>
         <button class="cam-seg-btn" id="camCropModeLasso">自由绘制</button>
       </div></div>
@@ -139,7 +139,7 @@
       <button class="hw-tool-btn" id="hwEraser"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L14.6 1.6c.8-.8 2-.8 2.8 0L21 5.2c.8.8.8 2 0 2.8L12 17"/><line x1="6" y1="20" x2="10" y2="20"/></svg>橡皮</button>
       <button class="hw-tool-btn" id="hwUndo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>撤销</button>
       <button class="hw-tool-btn" id="hwClear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>清空</button>
-      <button class="hw-recognize-btn lg-surface lg-surface--control" data-lg-accent="blue" data-lg-interactive="true" id="hwRecognize"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">识别</span></button>
+      <button class="hw-recognize-btn lg-surface lg-surface--control" data-lg-inset data-lg-action="primary" data-lg-interactive="true" id="hwRecognize"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">识别</span></button>
     </div></div>
   </div>
 
@@ -158,7 +158,7 @@
     <pre class="result-code" id="resultCode"></pre>
     <div class="math-preview" id="mathPreview"></div>
   </div></div></div>
-  <button class="ocr-copy lg-surface lg-surface--control" data-lg-accent="blue" data-lg-interactive="true" id="copyBtn" type="button" style="display:none;"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">复制 LaTeX 代码</span></button>
+  <button class="ocr-copy lg-surface lg-surface--control" data-lg-action="primary" data-lg-interactive="true" id="copyBtn" type="button" style="display:none;"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">复制 LaTeX 代码</span></button>
 
   <div class="error-msg" id="errorMsg" style="display:none;"></div>
 

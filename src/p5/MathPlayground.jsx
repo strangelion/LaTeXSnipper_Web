@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, memo } from "react";
+import LiquidGlassSurface from "../components/LiquidGlassSurface";
 
 /*
  * MathPlayground — interactive mathematical generative art.
@@ -220,7 +221,11 @@ function MathPlayground() {
             <h2 id="playground-title">把结构，也变成可探索的图形。</h2>
             <p>8 组浏览器内生成的经典数学曲线与分形实验，按需展开交互体验。</p>
           </header>
-          <button
+          <LiquidGlassSurface
+            as="button"
+            contentAs="span"
+            thickness="control"
+            interactive
             type="button"
             className="playground-toggle-btn"
             aria-expanded={expanded}
@@ -228,7 +233,7 @@ function MathPlayground() {
             onClick={() => setExpanded((value) => !value)}
           >
             {expanded ? "收起实验画布" : "展开交互实验"}
-          </button>
+          </LiquidGlassSurface>
         </div>
 
         {!expanded ? (
@@ -291,7 +296,7 @@ function MathPlayground() {
                   value={detail}
                   onChange={(event) => setDetail(Number(event.target.value))}
                 />
-                <button type="button" onClick={() => resetRef.current?.()}>重置实验</button>
+                <LiquidGlassSurface as="button" contentAs="span" thickness="control" interactive type="button" onClick={() => resetRef.current?.()}>重置实验</LiquidGlassSurface>
               </div>
             </div>
           </div>

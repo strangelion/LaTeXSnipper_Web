@@ -66,4 +66,10 @@ Lab 新增模式、融合半径、置顶与重叠演示，透镜及面板均支�
 
 ## 生产材质视觉回归修复
 
-修复用户反馈的首屏公式板和格式标签白板化、面板四角直角暗块以及下载主按钮缺乏对比度。Hero 公式板使用较低染色（.16）、3px 模糊与独立边缘折射；标签使用 .20 染色、1.5px 模糊，CTA 使用 .34 染色。实际观感仍取决于背景和浏览器。两种 GPU Shader 使用相同的方向性明暗边缘模型。移除面板宿主矩形 clip-path 与外部阴影，保留原生圆角溢出裁剪；GPU 活跃表面不叠加 DOM 阴影。下载推荐卡采用单独低模糊材质，主操作按钮保持可读的实体品牌色底与对应主题前景色，禁用重复 backdrop filter，不改变下载链接逻辑。源场景缓存限于既有区域与分辨率预算；普通布局刷新不会主动丢弃最近的 Three.js 背景。仍需实机像素对比验收。
+修复用户反馈的首屏公式板和格式标签白板化、面板四角直角暗块以及下载主按钮缺乏对比度。Hero 公式板使用较低染色（.16）、3px 模糊与独立边缘折射；标签使用 .20 染色、1.5px 模糊，CTA 使用 .34 染色。实际观感仍取决于背景和浏览器。两种 GPU Shader 使用相同的方向性明暗边缘模型：将边缘 Fresnel 反射严格衰减到平坦内部（消除 SDF 中轴线在暗色面板上的明暗断层）、将模糊采样升级为 9-tap 圆形核并加入 2px 物理轮廓高光。移除面板宿主矩形 clip-path 与外部阴影，保留原生圆角溢出裁剪；GPU 活跃表面不叠加 DOM 阴影。下载推荐卡采用单独低模糊材质，主操作按钮保持可读的实体品牌色底与对应主题前景色，禁用重复 backdrop filter，不改变下载链接逻辑。源场景缓存限于既有区域与分辨率预算；普通布局刷新不会主动丢弃最近的 Three.js 背景。
+
+### 页面控件接入扩展
+- **首页**：Hero 主次 CTA、Transform 分段格式切换条与复制按钮、Workspace / Ecosystem / FinalCta 嵌套操作按钮、MathPlayground 展开/重置按钮、`BackToTop` 悬浮返回顶部按钮统一接入 `LiquidGlassSurface`（嵌套控件全部标记 `data-lg-inset` 与 `composition="overlay"`，避免重复 backdrop 模糊）。
+- **下载页**：版本选择器触发器（`control`）与下拉面板（`floating`）迁入统一玻璃引擎，移除原先独立的手动 `backdrop-filter`。
+- **OCR / 远程连接页**：主操作按钮统一启用 `data-lg-action="primary"` 语义材质，远程页输入方式按钮组与表单控制按钮接入 `control` + `data-lg-inset`。
+- **`js/product-shell.js`**：`decorateLiquidSurface` 对 `<button>`、`<a>`、`<summary>`、`<span>` 宿主自动使用 `<span class="lg-content">`，保持合法短语内容结构与内联居中对齐。

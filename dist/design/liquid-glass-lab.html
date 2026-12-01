@@ -1,80 +1,32 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Liquid Glass Engine V2.3 Lab</title>
-  <link rel="stylesheet" href="/styles/site-tokens.css">
-  <link rel="stylesheet" href="/styles/liquid-glass.css">
-  <link rel="stylesheet" href="/styles/liquid-environment.css">
-  <link rel="stylesheet" href="/styles/liquid-glass-lab.css">
-  <script src="/js/product-shell.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass Optics Lab</title>
+<script>try{var s=localStorage.getItem('latexSnipper-theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}catch(e){}</script>
+<link rel="stylesheet" href="/styles/site-tokens.css">
+<link rel="stylesheet" href="/styles/liquid-glass.css">
+<link rel="stylesheet" href="/styles/liquid-glass-lab.css">
 </head>
-<body>
-  <main class="lab-shell">
-    <header class="lab-heading">
-      <div><p>DEVELOPMENT MATERIAL LAB</p><h1>Liquid Glass Engine V2.3</h1></div>
-      <aside class="engine-readout" aria-live="polite">
-        <strong>Current Engine</strong><code id="engineName">检测中</code>
-        <strong>Backdrop Filter Supported</strong><code id="backdropSupported">检测中</code>
-        <strong>SVG Backdrop Refraction Enabled</strong><code id="svgRefraction">检测中</code>
-        <strong>True Displacement Available</strong><code id="trueDisplacement">检测中</code>
-        <span id="engineDetails"></span>
-      </aside>
-    </header>
-
-    <section class="lab-controls" data-lg-surface="control" aria-label="材质调试开关">
-      <label><input type="checkbox" data-debug-toggle="blur" checked> Blur</label>
-      <label><input type="checkbox" data-debug-toggle="refraction" checked> Refraction</label>
-      <label><input type="checkbox" data-debug-toggle="optics" checked> Optics</label>
-      <label><input type="checkbox" data-debug-toggle="tint" checked> Tint</label>
-    </section>
-
-    <section class="lab-scene" aria-label="深色材质测试场景">
-      <div class="scene-grid" aria-hidden="true"></div><div class="scene-orb orb-a" aria-hidden="true"></div><div class="scene-orb orb-b" aria-hidden="true"></div>
-      <div class="scene-word" aria-hidden="true">TRANSMISSION</div>
-      <img class="scene-image" src="/assets/images/product/hero-workspace.webp" alt="用于检查玻璃透射与折射的工作台截图">
-      <div class="scene-line line-a" aria-hidden="true"></div><div class="scene-line line-b" aria-hidden="true"></div>
-
-      <div class="material-stack">
-        <div class="lab-navigation lg-surface lg-surface--navigation" data-lg-interactive="true"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content"><strong>Navigation · Clear</strong><span>edge-only refraction</span></div></div>
-        <div class="lab-row">
-          <button class="lab-control lg-surface lg-surface--clear" data-lg-interactive="true"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">Clear Control</span></button>
-          <button class="lab-control lg-surface lg-surface--control" data-lg-interactive="true"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><span class="lg-content">Regular Control</span></button>
-          <div class="lab-floating lg-surface lg-surface--floating" data-lg-interactive="true"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content"><strong>Floating</strong><span>High transmission</span></div></div>
-        </div>
-        <div class="lab-panel lg-surface lg-surface--panel"><span class="lg-backdrop" aria-hidden="true"></span><span class="lg-optics" aria-hidden="true"><span class="lg-caustic"></span><span class="lg-specular"></span><span class="lg-rim"></span></span><div class="lg-content"><strong>Text-heavy Panel</strong><p>关闭 Blur 后，背景网格、细线与大字仍应通过 rim、specular、caustic 和高透射材质保持清晰的表面定义。</p></div></div>
-      </div>
-    </section>
-  </main>
-  <script>
-    addEventListener('DOMContentLoaded', function () {
-      var root = document.documentElement;
-      var name = document.getElementById('engineName');
-      var details = document.getElementById('engineDetails');
-      var backdropEl = document.getElementById('backdropSupported');
-      var svgEl = document.getElementById('svgRefraction');
-      var dispEl = document.getElementById('trueDisplacement');
-      function refresh() {
-        var engine = root.dataset.liquidEngine || 'optical-fallback';
-        name.textContent = engine.toUpperCase().replaceAll('-', '_');
-        var backdropSupported = root.dataset.lgBackdropSupported === 'true';
-        var svgEnabled = root.dataset.lgSvgReferenceEnabled === 'true';
-        backdropEl.textContent = backdropSupported ? 'YES' : 'NO';
-        svgEl.textContent = svgEnabled ? 'YES' : 'NO';
-        dispEl.textContent = svgEnabled ? 'YES (Chromium SVG)' : 'NO (' + (engine === 'optical-fallback' ? 'OPTICAL_FALLBACK' : 'N/A') + ')';
-        details.textContent = 'Reduced motion: ' + matchMedia('(prefers-reduced-motion: reduce)').matches;
-      }
-      document.querySelectorAll('[data-debug-toggle]').forEach(function (input) {
-        input.addEventListener('change', function () {
-          var key = input.dataset.debugToggle;
-          var attr = key === 'blur' ? 'data-lg-blur' : key === 'refraction' ? 'data-lg-refraction' : key === 'optics' ? 'data-lg-optics' : 'data-lg-tint';
-          if (input.checked) root.removeAttribute(attr); else root.setAttribute(attr, 'off');
-          if (key === 'blur') { if (input.checked) root.removeAttribute('data-liquid-debug'); else root.setAttribute('data-liquid-debug', 'no-blur'); }
-        });
-      });
-      setTimeout(refresh, 0);
-    });
-  </script>
-</body>
-</html>
+<body><main class="lab-shell">
+<header class="lab-heading"><div><p class="lab-eyebrow">DEVELOPMENT MATERIAL LAB</p><h1>Liquid Glass Lab</h1><p>同一背景、同一材质、不同渲染后端。点击胶囊展开，拖动透镜或面板，比较重叠折射与连续融合。</p></div><a href="/">返回首页</a></header>
+<div class="lab-layout"><section class="lab-stage" id="stage" data-glass-backend="css" aria-label="光学测试场景">
+<canvas class="lab-background" id="backdrop" aria-hidden="true"></canvas>
+<button class="island glass-surface" id="island" type="button" aria-expanded="false"><strong>Liquid Glass</strong><small>点击展开 / 收起</small></button>
+<button class="lens glass-surface" id="lens" type="button" aria-label="可拖动透镜，键盘方向键移动"><strong>Lens</strong><small>拖动透镜</small></button>
+<button class="panel glass-surface" id="panel" type="button" aria-label="可拖动玻璃面板，键盘方向键移动"><strong>Optics</strong><small>拖动面板</small></button>
+</section><aside class="lab-control" aria-label="光学参数">
+<label for="backend">渲染后端</label><select id="backend"><option value="auto">Auto（兼容优先）</option><option value="webgl2">WebGL 2</option><option value="webgpu">WebGPU</option><option value="css">CSS fallback</option></select>
+<label for="quality">质量</label><select id="quality"><option>low</option><option>medium</option><option selected>high</option><option>ultra</option></select>
+<label for="preset">材质</label><select id="preset"><option>liquid</option><option>clear</option><option>frosted</option><option>acrylic</option></select>
+<label for="composition">玻璃合成</label><select id="composition"><option value="stack" selected>叠层折射</option><option value="overlay">独立覆盖</option><option value="merge">液态融合</option></select>
+<label for="smoothness">融合范围 <output id="smoothness-value">24</output></label><input id="smoothness" type="range" min="0" max="80" value="24">
+<label class="lab-inline"><input id="lens-top" type="checkbox" checked> 透镜置顶</label>
+<button class="lab-action" id="overlap-example" type="button">演示重叠</button>
+<label for="profile">曲面</label><select id="profile"><option value="0">凸面</option><option value="1">凹面</option><option value="2">唇形</option></select>
+<div class="lab-toggles"><label><input id="toggle-blur" type="checkbox" data-debug-toggle="blur" checked> 模糊</label><label><input id="toggle-refraction" type="checkbox" data-debug-toggle="refraction" checked> 折射</label><label><input id="toggle-optics" type="checkbox" data-debug-toggle="optics" checked> 光学</label><label><input id="toggle-tint" type="checkbox" data-debug-toggle="tint" checked> 染色</label></div>
+<div id="ranges"></div><button class="lab-action" id="motion" aria-pressed="false">启动动态背景</button>
+<strong class="lab-engine">Current Engine</strong><p id="status" role="status">初始化中…</p><p id="composition-stats" class="lab-engine"></p>
+</aside></div>
+<footer>GPU 后端折射应用提供的背景纹理，不读取任意 DOM。CSS 回退只保留独立层级与基础玻璃样式，不提供真实二次折射或连续融合；后端实际状态见上方。</footer>
+</main><script type="module" src="/js/liquid-glass-lab.js"></script></body></html>

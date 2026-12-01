@@ -747,6 +747,38 @@ html .site-glass-scene [data-lg-gpu-role="cta"] {
   outline: 2px solid var(--site-blue);
   outline-offset: 3px;
 }
+
+/* Inset controls inside glass panels reuse parent transmission without a second blur pass. */
+.lg-surface[data-lg-inset] > .lg-backdrop,
+.lg-surface .lg-surface:not(.site-navigation):not([data-lg-composition="stack"]) > .lg-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lg-surface[data-lg-inset]:not([data-lg-action="primary"]) > .lg-backdrop {
+  background: color-mix(in srgb, var(--site-surface-strong) 82%, transparent);
+}
+
+:is(a, button, summary).lg-surface--control > .lg-content,
+:is(a, button, summary).lg-surface--floating > .lg-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  width: 100%;
+  height: 100%;
+  text-shadow: none;
+  -webkit-text-stroke-width: 0;
+}
+
+:is(a, button, summary).lg-surface--control:not([data-lg-action="primary"]):not(:disabled):not(.disabled):hover > .lg-backdrop {
+  background: color-mix(in srgb, var(--site-blue-soft) 52%, var(--site-surface-strong));
+}
+
+:is(a, button, summary).lg-surface--control:not(:disabled):not(.disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .site-glass-scene [data-lg-gpu-role] > .lg-backdrop {
     background: var(--site-bg-elevated) !important;

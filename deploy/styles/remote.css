@@ -704,6 +704,16 @@
   background: var(--site-blue-strong);
 }
 
+.remote-button.lg-surface:not([data-lg-action="primary"]),
+.remote-mini-button.lg-surface {
+  background: transparent;
+}
+
+.remote-button[hidden],
+.remote-mini-button[hidden] {
+  display: none;
+}
+
 .remote-button:disabled,
 .remote-mini-button:disabled {
   opacity: 0.45;

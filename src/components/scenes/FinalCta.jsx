@@ -22,8 +22,8 @@ export default function FinalCta() {
           </div>
           <div className={styles.ctaActionGroup} data-reveal="scale">
             <div className={styles.ctaActions}>
-              <a href="/download.html" data-lg-action="primary">下载 LaTeXSnipper</a>
-              <a href="/ocr.html" data-lg-solid>在线识别</a>
+              <LiquidGlassSurface as="a" contentAs="span" thickness="control" composition="overlay" interactive data-lg-inset data-lg-action="primary" href="/download.html">下载 LaTeXSnipper</LiquidGlassSurface>
+              <LiquidGlassSurface as="a" contentAs="span" thickness="control" composition="overlay" interactive data-lg-inset href="/ocr.html">在线识别</LiquidGlassSurface>
             </div>
             <div className={styles.ctaAuxLinks} aria-label="其他入口">
               <a href="/remote.html">远程连接</a>

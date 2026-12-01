@@ -35,9 +35,9 @@ export default function WorkspaceSection() {
               </li>
             </ul>
             <div className={styles.workspaceLinks}>
-              <a href="/user_manual.html" data-lg-action="primary">查看用户手册</a>
-              <a href="/ocr.html" data-lg-solid>体验在线识别</a>
-              <a href="/remote.html" data-lg-solid>远程连接</a>
+              <LiquidGlassSurface as="a" contentAs="span" thickness="control" interactive data-lg-inset data-lg-action="primary" href="/user_manual.html">查看用户手册</LiquidGlassSurface>
+              <LiquidGlassSurface as="a" contentAs="span" thickness="control" interactive data-lg-inset href="/ocr.html">体验在线识别</LiquidGlassSurface>
+              <LiquidGlassSurface as="a" contentAs="span" thickness="control" interactive data-lg-inset href="/remote.html">远程连接</LiquidGlassSurface>
             </div>
           </LiquidGlassSurface>
           <figure className={styles.productFigure} data-reveal="right" data-drift>
