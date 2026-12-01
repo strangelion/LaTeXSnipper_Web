@@ -45,3 +45,11 @@
 复用 `public/js/liquid-glass-renderer.js` 的 `GlassRenderer`：传入一个无边框、无内边距、未变换且已定位的 host，以及覆盖它的 origin-clean 不透明 sRGB Canvas。使用 `register(element, material)` 注册，背景改变后调用 `invalidate(true)`，元素移动后调用 `invalidate()`，销毁时调用 `destroy()`。普通 DOM 内容无法直接作为 GPU 背景纹理，现有 `lg-surface` 不强制启用 GPU；CSS 回退不具备真实折射。
 
 `npm test` 验证参数、裁剪、布局和资源引用；真实浏览器 Shader 编译、图像一致性及性能仍需要实机验证，不能以静态测试通过替代。
+
+## 多玻璃合成
+
+`register(el, {...material, mode, zIndex, mergeGroup, mergeSmoothness})` 和 `update()` 支持三个模式。默认 stack（按显式 zIndex、再按 DOM 顺序叠层），overlay 独立采样原始背景，merge 对连续同组、同平滑参数且邻近的形状构造平滑并集。融合使用首个成员的光学材质及每个成员自己的圆角；每组最多 8 个形状，超出拆组并记录 splitGroups。不跨越中间无关玻璃层融合。
+
+WebGL 2 和 WebGPU 在叠层有采样依赖时，把已绘制的预乘 Alpha 光学层的局部扩展区域复制到独立采样纹理，和原始背景合成后再折射。无依赖不复制；退出叠层释放快照纹理。默认 maxOpticalLayers=16（可设 1–64，按依赖深度限制），超限采用独立采样并记录 degraded。快照纹理覆盖视口，但只复制所需区域；不声称实现严格多界面光线追踪。DOM 前景仍清晰显示在光学层之上，不作为光学采样源。CSS 回退遵循排序，merge 采用稳定无重复模糊的独立轮廓，不能模拟真实融合。
+
+Lab 新增模式、融合半径、置顶与重叠演示，透镜及面板均支持拖动与键盘移动。onFrame 提供 surfaces、snapshots、degraded、splitGroups、CPU 提交耗时等诊断值。真实 GPU 图像与性能需要浏览器验证。

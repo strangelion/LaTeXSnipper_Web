@@ -9,20 +9,24 @@
 <link rel="stylesheet" href="/styles/liquid-glass-lab.css">
 </head>
 <body><main class="lab-shell">
-<header class="lab-heading"><div><p class="lab-eyebrow">DEVELOPMENT MATERIAL LAB</p><h1>Liquid Glass Lab</h1><p>同一背景、同一材质、不同渲染后端。点击胶囊展开，拖动透镜，调节光学参数。</p></div><a href="/">返回首页</a></header>
+<header class="lab-heading"><div><p class="lab-eyebrow">DEVELOPMENT MATERIAL LAB</p><h1>Liquid Glass Lab</h1><p>同一背景、同一材质、不同渲染后端。点击胶囊展开，拖动透镜或面板，比较重叠折射与连续融合。</p></div><a href="/">返回首页</a></header>
 <div class="lab-layout"><section class="lab-stage" id="stage" data-glass-backend="css" aria-label="光学测试场景">
 <canvas class="lab-background" id="backdrop" aria-hidden="true"></canvas>
 <button class="island glass-surface" id="island" type="button" aria-expanded="false"><strong>Liquid Glass</strong><small>点击展开 / 收起</small></button>
 <button class="lens glass-surface" id="lens" type="button" aria-label="可拖动透镜，键盘方向键移动"><strong>Lens</strong><small>拖动透镜</small></button>
-<div class="panel glass-surface" id="panel"><strong>Optics</strong><small>Refraction · RGB</small></div>
+<button class="panel glass-surface" id="panel" type="button" aria-label="可拖动玻璃面板，键盘方向键移动"><strong>Optics</strong><small>拖动面板</small></button>
 </section><aside class="lab-control" aria-label="光学参数">
 <label for="backend">渲染后端</label><select id="backend"><option value="auto">Auto（兼容优先）</option><option value="webgl2">WebGL 2</option><option value="webgpu">WebGPU</option><option value="css">CSS fallback</option></select>
 <label for="quality">质量</label><select id="quality"><option>low</option><option>medium</option><option selected>high</option><option>ultra</option></select>
 <label for="preset">材质</label><select id="preset"><option>liquid</option><option>clear</option><option>frosted</option><option>acrylic</option></select>
+<label for="composition">玻璃合成</label><select id="composition"><option value="stack" selected>叠层折射</option><option value="overlay">独立覆盖</option><option value="merge">液态融合</option></select>
+<label for="smoothness">融合范围 <output id="smoothness-value">24</output></label><input id="smoothness" type="range" min="0" max="80" value="24">
+<label class="lab-inline"><input id="lens-top" type="checkbox" checked> 透镜置顶</label>
+<button class="lab-action" id="overlap-example" type="button">演示重叠</button>
 <label for="profile">曲面</label><select id="profile"><option value="0">凸面</option><option value="1">凹面</option><option value="2">唇形</option></select>
 <div class="lab-toggles"><label><input id="toggle-blur" type="checkbox" data-debug-toggle="blur" checked> 模糊</label><label><input id="toggle-refraction" type="checkbox" data-debug-toggle="refraction" checked> 折射</label><label><input id="toggle-optics" type="checkbox" data-debug-toggle="optics" checked> 光学</label><label><input id="toggle-tint" type="checkbox" data-debug-toggle="tint" checked> 染色</label></div>
 <div id="ranges"></div><button class="lab-action" id="motion" aria-pressed="false">启动动态背景</button>
-<strong class="lab-engine">Current Engine</strong><p id="status" role="status">初始化中…</p>
+<strong class="lab-engine">Current Engine</strong><p id="status" role="status">初始化中…</p><p id="composition-stats" class="lab-engine"></p>
 </aside></div>
-<footer>GPU 后端折射应用提供的背景纹理，不读取任意 DOM。CSS 回退不提供真实折射；后端实际状态见上方。</footer>
+<footer>GPU 后端折射应用提供的背景纹理，不读取任意 DOM。CSS 回退只保留独立层级与基础玻璃样式，不提供真实二次折射或连续融合；后端实际状态见上方。</footer>
 </main><script type="module" src="/js/liquid-glass-lab.js"></script></body></html>

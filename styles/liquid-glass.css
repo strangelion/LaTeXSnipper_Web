@@ -554,7 +554,7 @@ html[data-lg-tint="off"] .lg-backdrop { background: transparent !important; }
 }
 [data-glass-backend] .glass-surface {
   position: absolute;
-  z-index: 2;
+  z-index: var(--glass-z, 2);
   border-radius: var(--glass-radius, 24px);
   box-sizing: border-box;
   background: transparent;
@@ -581,4 +581,15 @@ html[data-lg-tint="off"] .lg-backdrop { background: transparent !important; }
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* In merge fallback use a stable independent treatment rather than repeatedly
+   blurring the already blurred lower surface. CSS cannot reproduce the union SDF. */
+[data-glass-backend="css"] .glass-surface[data-glass-composition="merge"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-glass-backend] .glass-surface:focus-visible {
+  outline: 2px solid var(--site-blue, #6ad4ff);
+  outline-offset: 2px;
 }
