@@ -540,3 +540,45 @@ html[data-lg-tint="off"] .lg-backdrop { background: transparent !important; }
     -webkit-text-stroke-width: 0;
   }
 }
+
+/* Shared Canvas-backed optical surfaces. The host owns its backdrop source.
+   No backdrop capture or GPU context is created by ordinary site components. */
+[data-glass-backend] > .glass-render-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-glass-backend] .glass-surface {
+  position: absolute;
+  z-index: 2;
+  border-radius: var(--glass-radius, 24px);
+  box-sizing: border-box;
+  background: transparent;
+  isolation: isolate;
+}
+[data-glass-backend="css"] .glass-surface {
+  background: var(--glass-tint, rgba(255,255,255,.2));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px));
+  backdrop-filter: blur(var(--glass-blur, 8px));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / var(--glass-rim,.4));
+}
+/* Keep compositor-heavy filters static. Pointer/shape animation is independent
+   of the backdrop blur. Nested surfaces already avoid a second backdrop pass. */
+.lg-backdrop { transition: background 260ms ease; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-glass-backend="css"] .glass-surface {
+    background: rgba(42,63,79,.88);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / var(--glass-rim,.4));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-glass-backend="css"] .glass-surface {
+    background: #29404f;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

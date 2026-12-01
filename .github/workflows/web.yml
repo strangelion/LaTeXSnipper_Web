@@ -52,6 +52,9 @@ jobs:
         run: |
           test -f deploy/index.html
           test -f deploy/styles/liquid-glass.css
+          test -f deploy/design/liquid-glass-lab.html
+          test -f deploy/js/liquid-glass-renderer.js
+          test -f deploy/js/liquid-glass-lab.js
           test -f deploy/assets/brand/snipper-girl.webp
           test -f deploy/assets/brand/snipper-girl-640.webp
           test -f deploy/assets/brand/snipper-girl-960.webp

@@ -1,7 +1,7 @@
 # Liquid Glass Usage Audit — V2.1
 
 **范围**：`src/` 首页、下载页、用户手册、OCR 页面、材质 Lab。  
-**基线**：`styles/liquid-glass.css` 是唯一的 Liquid Glass Material Engine。
+**基线**：`styles/liquid-glass.css` 统一普通 DOM 材质与 GPU 合成层的 CSS 回退；`public/js/liquid-glass-renderer.js` 提供可控背景的光学渲染。
 
 ## 统一材质映射
 
@@ -23,7 +23,7 @@
 | `user_manual.html` | Header、双侧栏、浮动箭头、卷标 | `navigation` / `panel` / `floating` / `clear` | 已迁移到统一引擎 |
 | `public/ocr.html` | OCR 工作区、结果面板、工具栏与控件 | `panel` / `floating` / `control` | 已迁移到统一引擎 |
 | `styles/ocr.css` | 相机 Modal scrim | 10px overlay | 有意保留为遮罩层；不是独立 Glass Engine |
-| `design/liquid-glass-lab.html` | 变体与无 Blur 对照 | `clear` / `control` / `floating` / `panel` | V2.1 对比基准页 |
+| `design/liquid-glass-lab.html` | 动态透镜、胶囊、面板 | WebGL 2 / WebGPU / CSS | 新光学测试页；原路径不变 |
 | `public/error.html` | 独立错误页 | legacy blur | 未迁移；独立故障降级页面，不加载产品壳层 |
 
 ## V2.1 材质规则
@@ -37,3 +37,11 @@
 ## 后续守则
 
 新增产品页面时只选择上述 `lg-surface--*` 变体；不要新建 `glass-panel`、`frosted-*` 或带独立 `backdrop-filter` 的内容表面。若必须新增例外，应先更新本审计表并说明其是否为遮罩层。
+
+## GPU 光学测试页
+
+访问 `/design/liquid-glass-lab.html`。支持后端与质量切换、拖拽、键盘移动、弹簧展开、动态背景、SDF 曲面、色散和边缘反射。自动模式先尝试 WebGL 2，再尝试 WebGPU，失败后显示 CSS 回退及诊断信息。
+
+复用 `public/js/liquid-glass-renderer.js` 的 `GlassRenderer`：传入一个无边框、无内边距、未变换且已定位的 host，以及覆盖它的 origin-clean 不透明 sRGB Canvas。使用 `register(element, material)` 注册，背景改变后调用 `invalidate(true)`，元素移动后调用 `invalidate()`，销毁时调用 `destroy()`。普通 DOM 内容无法直接作为 GPU 背景纹理，现有 `lg-surface` 不强制启用 GPU；CSS 回退不具备真实折射。
+
+`npm test` 验证参数、裁剪、布局和资源引用；真实浏览器 Shader 编译、图像一致性及性能仍需要实机验证，不能以静态测试通过替代。
