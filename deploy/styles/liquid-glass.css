@@ -441,7 +441,7 @@ html[data-theme="light"] .lg-content {
 }
 
 /* Nested controls keep the same optics without blurring their parent a second time. */
-.lg-surface .lg-surface:not(.site-navigation) > .lg-backdrop,
+.lg-surface .lg-surface:not(.site-navigation):not([data-lg-composition="stack"]) > .lg-backdrop,
 .lg-surface [data-lg-inset] > .lg-backdrop {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -449,7 +449,7 @@ html[data-theme="light"] .lg-content {
 }
 
 /* A nested surface sits on already-refracted material, so it must not refract it again. */
-.lg-surface .lg-surface > .lg-optics > .lg-rim,
+.lg-surface .lg-surface:not(.site-navigation):not([data-lg-composition="stack"]) > .lg-optics > .lg-rim,
 .lg-surface [data-lg-inset] > .lg-optics > .lg-rim {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -592,4 +592,118 @@ html[data-lg-tint="off"] .lg-backdrop { background: transparent !important; }
 [data-glass-backend] .glass-surface:focus-visible {
   outline: 2px solid var(--site-blue, #6ad4ff);
   outline-offset: 2px;
+}
+
+/* Semantic material profiles: CSS and opt-in GPU scenes share the same blur,
+   actual layout radius, and composition intent. Ordinary DOM remains CSS. */
+.lg-surface {
+  --lg-composition: stack;
+  --lg-merge-group: none;
+  --lg-merge-smoothness: 16;
+  --lg-gpu-bevel: 12;
+  --lg-gpu-refraction: 12;
+  --lg-gpu-dispersion: .025;
+  --lg-gpu-ior: 1.5;
+  --lg-gpu-rim: .42;
+  --lg-gpu-tint: .24;
+  --lg-gpu-profile: 0;
+  --lg-gpu-tint-r: 1;
+  --lg-gpu-tint-g: 1;
+  --lg-gpu-tint-b: 1;
+}
+html[data-theme="dark"] .lg-surface {
+  --lg-gpu-tint-r: .05;
+  --lg-gpu-tint-g: .075;
+  --lg-gpu-tint-b: .12;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .lg-surface {
+    --lg-gpu-tint-r: .05;
+    --lg-gpu-tint-g: .075;
+    --lg-gpu-tint-b: .12;
+  }
+}
+.lg-surface--navigation { --lg-gpu-bevel: 9; --lg-gpu-refraction: 7; --lg-gpu-dispersion: .01; --lg-gpu-tint: .72; }
+.lg-surface--regular { --lg-gpu-bevel: 10; --lg-gpu-refraction: 10; --lg-gpu-tint: .24; }
+.lg-surface--clear { --lg-composition: overlay; --lg-gpu-bevel: 9; --lg-gpu-refraction: 15; --lg-gpu-dispersion: .035; --lg-gpu-rim: .54; --lg-gpu-tint: .12; }
+.lg-surface--control { --lg-composition: overlay; --lg-gpu-bevel: 7; --lg-gpu-refraction: 8; --lg-gpu-dispersion: .015; --lg-gpu-tint: .22; }
+.lg-surface--floating { --lg-gpu-bevel: 15; --lg-gpu-refraction: 19; --lg-gpu-dispersion: .035; --lg-gpu-rim: .58; --lg-gpu-tint: .28; }
+.lg-surface--panel { --lg-gpu-bevel: 18; --lg-gpu-refraction: 14; --lg-gpu-dispersion: .02; --lg-gpu-rim: .4; --lg-gpu-tint: .74; }
+.lg-surface--overlay { --lg-gpu-bevel: 16; --lg-gpu-refraction: 8; --lg-gpu-dispersion: .01; --lg-gpu-tint: .84; }
+.lg-surface .lg-surface:not(.site-navigation):not([data-lg-composition]) { --lg-composition: overlay; }
+.lg-surface[data-lg-composition="overlay"] { --lg-composition: overlay; }
+.lg-surface[data-lg-composition="stack"], .site-navigation.lg-surface { --lg-composition: stack; }
+.lg-surface[data-lg-composition="merge"] { --lg-composition: merge; }
+.lg-surface[data-lg-inset] { --lg-composition: overlay; }
+
+/* Use actual border-box corner geometry instead of imposing the generic
+   panel radius on a panel with a different responsive border-radius. */
+@supports (clip-path: border-box) {
+  .lg-surface--panel { clip-path: border-box !important; }
+}
+
+/* Only opt-in scene surfaces are rendered by GPU. Site layout, stacking,
+   native focus/keyboard semantics and text are never reparented. */
+.site-glass-scene > .glass-render-layer { visibility: hidden; }
+.site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) > .glass-render-layer {
+  visibility: visible;
+}
+.site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface {
+  border-color: transparent;
+}
+.site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface > .lg-backdrop,
+.site-glass-scene[data-lg-gpu-ready="true"]:not([data-glass-backend="css"]) .lg-gpu-surface > .lg-optics {
+  visibility: hidden;
+}
+.site-glass-cta-panel { --lg-panel-radius: var(--site-radius-lg, 26px); position: relative; z-index: 2; }
+
+/* The hero formula and badges overlap as separate optical layers. Never
+   merge unrelated controls automatically. Keep their text readable. */
+html .site-glass-scene [data-lg-gpu-role="formula"] {
+  --lg-blur: 5px;
+  --lg-gpu-bevel: 18;
+  --lg-gpu-refraction: 16;
+  --lg-gpu-tint: .70;
+  --lg-tint-base: var(--site-glass-solid);
+  --lg-tint-strength: 70%;
+  --lg-tint-falloff: 64%;
+}
+html .site-glass-scene [data-lg-gpu-role="badge"] {
+  --lg-blur: 2px;
+  --lg-gpu-bevel: 10;
+  --lg-gpu-refraction: 15;
+  --lg-gpu-dispersion: .035;
+  --lg-gpu-tint: .50;
+  --lg-tint-base: var(--site-glass-solid);
+  --lg-tint-strength: 50%;
+  --lg-tint-falloff: 42%;
+}
+html .site-glass-scene [data-lg-gpu-role="cta"] {
+  --lg-blur: 9px;
+  --lg-gpu-bevel: 20;
+  --lg-gpu-refraction: 9;
+  --lg-gpu-dispersion: .015;
+  --lg-gpu-tint: .82;
+  --lg-tint-base: var(--site-glass-solid);
+  --lg-tint-strength: 82%;
+  --lg-tint-falloff: 76%;
+}
+@media (max-width: 720px) {
+  html .site-glass-scene [data-lg-gpu-role="formula"] { --lg-gpu-bevel: 13; --lg-gpu-refraction: 12; }
+  html .site-glass-scene [data-lg-gpu-role="badge"] { --lg-gpu-bevel: 7; --lg-gpu-refraction: 10; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-glass-scene [data-lg-gpu-role] > .lg-backdrop {
+    background: var(--site-bg-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Explicit fusion is a GPU-only geometric operation. Keep CSS fallback
+   independent and avoid a second expensive backdrop pass on fused controls. */
+.lg-surface[data-lg-composition="merge"] > .lg-backdrop,
+.lg-surface[data-lg-composition="merge"] > .lg-optics > .lg-rim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

@@ -74,6 +74,7 @@ const REQUIRED_PATHS = [
   'styles/liquid-glass-lab.css',
   'design/liquid-glass-lab.html',
   'js/liquid-glass-renderer.js',
+  'js/site-glass.js',
   'js/liquid-glass-lab.js',
   'js/product-shell.js',
   'js/device-detection.js',

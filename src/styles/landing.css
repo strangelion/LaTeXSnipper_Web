@@ -2458,3 +2458,16 @@
     row-gap: 26px;
   }
 }
+
+/* Production optics preserves the existing DOM layout and mascot. The shared
+   SDF is axis-aligned: retain vertical float but not card rotation when active. */
+.hero-visual.site-glass-scene > .glass-render-layer { z-index: 4; }
+.hero-visual.site-glass-scene > .hero-math-layer { z-index: 5; }
+.hero-visual[data-lg-gpu-preparing="true"] .formula-sheet {
+  transform: translateY(0);
+  animation-name: site-glass-sheet-float;
+}
+@keyframes site-glass-sheet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

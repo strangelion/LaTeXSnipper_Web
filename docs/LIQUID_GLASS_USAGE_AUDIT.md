@@ -53,3 +53,13 @@
 WebGL 2 和 WebGPU 在叠层有采样依赖时，把已绘制的预乘 Alpha 光学层的局部扩展区域复制到独立采样纹理，和原始背景合成后再折射。无依赖不复制；退出叠层释放快照纹理。默认 maxOpticalLayers=16（可设 1–64，按依赖深度限制），超限采用独立采样并记录 degraded。快照纹理覆盖视口，但只复制所需区域；不声称实现严格多界面光线追踪。DOM 前景仍清晰显示在光学层之上，不作为光学采样源。CSS 回退遵循排序，merge 采用稳定无重复模糊的独立轮廓，不能模拟真实融合。
 
 Lab 新增模式、融合半径、置顶与重叠演示，透镜及面板均支持拖动与键盘移动。onFrame 提供 surfaces、snapshots、degraded、splitGroups、CPU 提交耗时等诊断值。真实 GPU 图像与性能需要浏览器验证。
+
+## 生产站点接入
+
+共享 CSS 材质保留 navigation、regular、clear、control、floating、panel、overlay 七种语义变体；普通 DOM 使用真实浏览器 backdrop blur 和装饰边缘（不是位移折射），嵌套/inset 控件默认 overlay，不重复模糊父材质，移动导航独立 stack。显式 composition 可选择 overlay / stack / merge；merge 必须由同组控件显式启用。普通页面不创建 GPU context。
+
+首页 HeroSection 的公式板、LaTeX/Typst/OMML 标签与 FinalCta 的粒子背景面板接入 `useSiteGlassScene` / `public/js/site-glass.js`；每个可见场景复用一个光学 renderer。GPU 参数读取实际 CSS 圆角及 --lg-* 材质变量，不修改 DOM 布局。公式板与标签为 stack，独立保留各自的半径、模糊、厚度、色散及染色；CTA 面板单独配置。轴对齐的圆角矩形/胶囊支持 GPU，非均匀/椭圆圆角或超出场景边界保留 CSS。GPU 成功首帧后隐藏对应 CSS backdrop/optics，失败立即恢复；前景内容、原生交互和层级不变。
+
+背景提供器只绘制已知装饰层：首屏 Three.js 渲染完成时的 canvas、主题颜色及渐变近似、同源 mascot 图片的 contain 与底部 mask；CTA 使用现有粒子 Canvas 2D、主题底色与径向遮罩。CSS 的所有伪元素、滤镜与其他 DOM 并未被完整捕获，因此不是对整页的像素级复制。无每帧 DOM 截图或 CPU 像素读回；动态背景更新上限约 30 FPS，源纹理分辨率及面积有限，离屏/隐藏释放 GPU 资源，移动设备 medium 画质，省流量及减少透明度偏好保留 CSS。首屏 GPU 模式保留纵向浮动但禁用旋转以匹配当前轴对齐 SDF。
+
+`data-lg-gpu-state` 和 `data-glass-backend` 用于浏览器诊断，主站 root `data-liquid-engine` 只报告实际 CSS 路径，不再以 URL filter 解析能力冒充 SVG 位移。浏览器/WebView 真机渲染与对比仍需验证。

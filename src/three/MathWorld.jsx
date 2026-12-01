@@ -82,7 +82,7 @@ function createOrbit(THREE, radius, opacity, rotation) {
   return line;
 }
 
-function MathWorld() {
+function MathWorld({ onBackdropFrame }) {
   const hostRef = useRef(null);
   const labelRef = useRef(null);
 
@@ -239,6 +239,8 @@ function MathWorld() {
       });
 
       renderer.render(scene, camera);
+      // Copy only this authored scene, while the WebGL drawing buffer is valid.
+      onBackdropFrame?.(renderer.domElement, timestamp);
       if (running) animationFrame = requestAnimationFrame(renderFrame);
     }
 
@@ -361,7 +363,7 @@ function MathWorld() {
       renderer?.dispose();
       renderer?.domElement?.remove();
     };
-  }, []);
+  }, [onBackdropFrame]);
 
   return (
     <div ref={hostRef} className="hero-p5 hero-p5--three" aria-hidden="true">

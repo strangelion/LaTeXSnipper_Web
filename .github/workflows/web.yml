@@ -54,6 +54,7 @@ jobs:
           test -f deploy/styles/liquid-glass.css
           test -f deploy/design/liquid-glass-lab.html
           test -f deploy/js/liquid-glass-renderer.js
+          test -f deploy/js/site-glass.js
           test -f deploy/js/liquid-glass-lab.js
           test -f deploy/assets/brand/snipper-girl.webp
           test -f deploy/assets/brand/snipper-girl-640.webp

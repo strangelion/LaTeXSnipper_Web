@@ -1,16 +1,18 @@
 import styles from './Scenes.module.css';
 import LiquidGlassSurface from '../LiquidGlassSurface';
 import AmbientParticles from '../../p5/AmbientParticles';
+import useSiteGlassScene from '../../hooks/useSiteGlassScene';
 
 export default function FinalCta() {
+  const { hostRef, backdropFrame } = useSiteGlassScene('cta');
   return (
     <section
       className={`${styles.scene} ${styles.ctaScene}`}
       aria-labelledby="final-cta-title"
     >
-      <AmbientParticles className={styles.ctaBackdrop} />
-      <div className={styles.container}>
-        <LiquidGlassSurface className={styles.ctaPanel} thickness="panel">
+      <AmbientParticles className={styles.ctaBackdrop} onBackdropFrame={backdropFrame} />
+      <div ref={hostRef} className={`${styles.container} site-glass-scene`}>
+        <LiquidGlassSurface className={`${styles.ctaPanel} site-glass-cta-panel`} thickness="panel" composition="stack" data-lg-gpu-role="cta">
           <div className={styles.ctaCopy} data-reveal="blur">
             <span className={styles.eyebrow}>立即开始</span>
             <h2 id="final-cta-title">

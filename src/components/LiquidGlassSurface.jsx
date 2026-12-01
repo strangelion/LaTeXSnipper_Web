@@ -5,6 +5,10 @@ export default function LiquidGlassSurface({
   children,
   interactive = false,
   contentAs,
+  composition,
+  mergeGroup,
+  mergeSmoothness,
+  style,
   ...props
 }) {
   // Phrasing-only hosts (button, span) must not receive flow content inside.
@@ -14,6 +18,12 @@ export default function LiquidGlassSurface({
     <Tag
       className={`lg-surface lg-surface--${thickness} ${className}`.trim()}
       data-lg-interactive={interactive ? 'true' : undefined}
+      data-lg-composition={composition}
+      style={mergeGroup != null || mergeSmoothness != null ? {
+        ...style,
+        ...(mergeGroup != null ? { '--lg-merge-group': mergeGroup } : {}),
+        ...(mergeSmoothness != null ? { '--lg-merge-smoothness': mergeSmoothness } : {}),
+      } : style}
       {...props}
     >
       <span className="lg-backdrop" aria-hidden="true" />

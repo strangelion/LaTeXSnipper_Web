@@ -139,20 +139,20 @@ async function createGPU(canvas,onLost){const adapter=await navigator.gpu?.reque
  pass.end();device.queue.submit([encoder.finish()]);
 },destroy(){dead=true;device.removeEventListener('uncapturederror',onError);texture?.destroy();snapshot?.destroy();uniform?.destroy();context.unconfigure();device.destroy();}};}catch(e){dead=true;context?.unconfigure();device.destroy();throw e;}}
 export class GlassRenderer {
- constructor(host,{source,backend='auto',quality='high',maxOpticalLayers=16,onStatus=()=>{},onFrame=()=>{}}={}){
+ constructor(host,{source,backend='auto',quality='high',maxOpticalLayers=16,preserveLayout=false,onStatus=()=>{},onFrame=()=>{}}={}){
   if(!host||!source)throw Error('host and source required');
-  Object.assign(this,{host,source,requested:backend,quality,maxOpticalLayers,onStatus,onFrame,items:new Map(),dirty:true,token:0,frame:0,last:0,dead:false,backend:null,canvas:null,failed:new Set(),stats:{frames:0,cpuMs:0}});
+  Object.assign(this,{host,source,requested:backend,quality,maxOpticalLayers,preserveLayout,onStatus,onFrame,items:new Map(),dirty:true,token:0,frame:0,last:0,dead:false,backend:null,canvas:null,failed:new Set(),stats:{frames:0,cpuMs:0}});
   this.resize=new ResizeObserver(()=>this.invalidate());this.resize.observe(host);this.onChange=()=>this.invalidate();
   window.addEventListener('scroll',this.onChange,true);window.addEventListener('resize',this.onChange);document.addEventListener('visibilitychange',this.onChange);host.dataset.glassBackend='css';
  }
  async init(){await this.setBackend(this.requested);return this;}
  register(el,params={}){
   if(!this.host.contains(el)||this.items.has(el))throw Error('invalid or duplicate element');
-  const item={m:material(params),c:composition(params)};this.items.set(el,item);el.classList.add('glass-surface');this.applyCSS(el,item);this.resize.observe(el);this.invalidate();
+  const item={m:material(params),c:composition(params)};this.items.set(el,item);el.classList.add(this.preserveLayout?'lg-gpu-surface':'glass-surface');this.applyCSS(el,item);this.resize.observe(el);this.invalidate();
   return {update:params=>{const old=this.items.get(el);if(!old)return;const next={m:material(params,old.m),c:composition(params,old.c)};this.items.set(el,next);this.applyCSS(el,next);this.invalidate();},dispose:()=>{this.resize.unobserve(el);this.items.delete(el);this.clearCSS(el);this.invalidate();}};
  }
- applyCSS(el,{m,c}){el.dataset.glassComposition=c.mode;el.style.setProperty('--glass-radius',m.radius+'px');el.style.setProperty('--glass-blur',m.blur+'px');el.style.setProperty('--glass-tint','rgba('+m.tint.map(x=>Math.round(x*255)).join(',')+','+m.tintAmount+')');el.style.setProperty('--glass-rim',String(m.rim));}
- clearCSS(el){el.classList.remove('glass-surface');delete el.dataset.glassComposition;delete el.dataset.glassOverlap;for(const p of ['radius','blur','tint','rim','z'])el.style.removeProperty('--glass-'+p);}
+ applyCSS(el,{m,c}){el.dataset.glassComposition=c.mode;if(this.preserveLayout)return;el.style.setProperty('--glass-radius',m.radius+'px');el.style.setProperty('--glass-blur',m.blur+'px');el.style.setProperty('--glass-tint','rgba('+m.tint.map(x=>Math.round(x*255)).join(',')+','+m.tintAmount+')');el.style.setProperty('--glass-rim',String(m.rim));}
+ clearCSS(el){el.classList.remove(this.preserveLayout?'lg-gpu-surface':'glass-surface');delete el.dataset.glassComposition;delete el.dataset.glassOverlap;if(!this.preserveLayout)for(const p of ['radius','blur','tint','rim','z'])el.style.removeProperty('--glass-'+p);}
  setSource(source){this.source=source;this.invalidate(true);}
  setQuality(q){if(!qualities[q])throw Error('unknown quality');this.quality=q;this.invalidate();}
  invalidate(backgroundChanged=false){if(this.dead)return;if(backgroundChanged)this.dirty=true;this.needs=true;if(!this.frame&&!document.hidden)this.frame=requestAnimationFrame(t=>this.tick(t));}
@@ -167,7 +167,7 @@ export class GlassRenderer {
    const items=[];
    for(const [el,{m,c}] of this.items){if(!el.isConnected||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;const b=el.getBoundingClientRect(),r={x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height};if(r.w<=0||r.h<=0)continue;items.push({el,rect:r,m,c});}
    items.sort((a,b)=>a.c.zIndex-b.c.zIndex||((a.el.compareDocumentPosition(b.el)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1));
-   items.forEach((item,i)=>{item.el.style.setProperty('--glass-z',String(i+2));item.el.dataset.glassOverlap=items.slice(0,i).some(lower=>intersects(item.rect,lower.rect))?'true':'false';});
+   items.forEach((item,i)=>{if(!this.preserveLayout)item.el.style.setProperty('--glass-z',String(i+2));item.el.dataset.glassOverlap=items.slice(0,i).some(lower=>intersects(item.rect,lower.rect))?'true':'false';});
    const padding=Math.max(2,1.5/scale),plan=planComposition(items.filter(({rect:r,c})=>intersects(expandRect(r,c.mode==='merge'?c.mergeSmoothness+padding:padding),{x:0,y:0,w:a.width,h:a.height})),{maxOpticalLayers:this.maxOpticalLayers,padding});
    if(this.backend){if(this.canvas.width!==w)this.canvas.width=w;if(this.canvas.height!==h)this.canvas.height=h;if(this.dirty){this.backend.upload(this.source);this.dirty=false;}this.backend.draw(view,plan.surfaces);}
    Object.assign(this.stats,{frames:this.stats.frames+1,cpuMs:performance.now()-start,surfaces:plan.surfaces.length,snapshots:this.backend?plan.snapshots:0,degraded:plan.degraded,splitGroups:plan.splitGroups});

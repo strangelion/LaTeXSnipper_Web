@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useProjectStats } from "../hooks/useProjectStats";
 import useScrollReveal from "../hooks/useScrollReveal";
+import useSiteGlassScene from "../hooks/useSiteGlassScene";
 import {
   GitHubStarCount,
   HeroCounters,
@@ -219,6 +220,7 @@ function SiteHeader({ counters }) {
           id="site-navigation"
           data-menu-owner="react"
           className={`site-navigation ${mobileMenuMaterial ? "lg-surface lg-surface--panel" : ""} ${menuOpen ? "is-open" : ""}`.trim()}
+          data-lg-composition="stack"
           aria-label="主导航"
         >
           <span className="lg-backdrop" aria-hidden="true" />
@@ -295,10 +297,11 @@ function SiteHeader({ counters }) {
 }
 
 function HeroSection({ counters }) {
+  const { hostRef, backdropFrame } = useSiteGlassScene('hero');
   return (
     <section className="hero-section" aria-labelledby="hero-title">
       <Suspense fallback={null}>
-        <MathWorld />
+        <MathWorld onBackdropFrame={backdropFrame} />
       </Suspense>
       <div className="ls-container hero-grid">
         <div className="hero-copy reveal">
@@ -342,7 +345,8 @@ function HeroSection({ counters }) {
         </div>
 
         <div
-          className={`hero-visual reveal ${mascot.enabled ? "has-mascot" : "is-math-only"}`}
+          ref={hostRef}
+          className={`hero-visual site-glass-scene reveal ${mascot.enabled ? "has-mascot" : "is-math-only"}`}
           aria-label="LaTeXSnipper 数学内容工作流示意"
         >
           <div className="hero-character-glow" aria-hidden="true" />
@@ -363,7 +367,7 @@ function HeroSection({ counters }) {
             </picture>
           )}
           <div className="hero-math-layer">
-            <LiquidGlassSurface className="formula-sheet" thickness="panel">
+            <LiquidGlassSurface className="formula-sheet" thickness="panel" composition="stack" data-lg-gpu-role="formula">
               <span className="formula-sheet-label">语义结构 · DOCUMENT AST</span>
               <div className="formula-display">
                 <GaussianIntegralFormula />
@@ -380,6 +384,8 @@ function HeroSection({ counters }) {
               thickness="clear"
               interactive
               className="format-node node-latex"
+              composition="stack"
+              data-lg-gpu-role="badge"
             >
               LaTeX
             </LiquidGlassSurface>
@@ -388,6 +394,8 @@ function HeroSection({ counters }) {
               thickness="clear"
               interactive
               className="format-node node-typst"
+              composition="stack"
+              data-lg-gpu-role="badge"
             >
               Typst
             </LiquidGlassSurface>
@@ -396,6 +404,8 @@ function HeroSection({ counters }) {
               thickness="clear"
               interactive
               className="format-node node-omml"
+              composition="stack"
+              data-lg-gpu-role="badge"
             >
               OMML
             </LiquidGlassSurface>

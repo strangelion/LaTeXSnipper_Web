@@ -20,7 +20,7 @@ const readInk = () => {
   return dark ? "150, 190, 255" : "32, 96, 214";
 };
 
-function AmbientParticles({ className = "" }) {
+function AmbientParticles({ className = "", onBackdropFrame }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
@@ -83,6 +83,7 @@ function AmbientParticles({ className = "" }) {
           ctx.stroke();
         }
       }
+      onBackdropFrame?.(canvas, performance.now());
     };
 
     const resize = () => {
@@ -158,9 +159,9 @@ function AmbientParticles({ className = "" }) {
       document.removeEventListener("visibilitychange", syncPlayback);
       canvas.remove();
     };
-  }, []);
+  }, [onBackdropFrame]);
 
-  return <div ref={hostRef} className={`ambient-particles ${className}`.trim()} />;
+  return <div ref={hostRef} data-lg-backdrop="particles" className={`ambient-particles ${className}`.trim()} />;
 }
 
 export default memo(AmbientParticles);

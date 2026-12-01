@@ -245,7 +245,7 @@ test('OCR workspace uses the product shell', () => {
 test('product shell provides liquid glass filter injection', () => {
   assert.match(productShellScript, /ensureLiquidGlassFilterDefs/);
   assert.match(productShellScript, /liquid-backdrop-refraction/);
-  assert.match(productShellScript, /svg-backdrop-refraction/);
+  assert.match(productShellScript, /css-backdrop/);
 });
 
 test('static pages use one shared filter injector', () => {
