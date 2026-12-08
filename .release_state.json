@@ -1,13 +1,13 @@
 {
-  "last_sync": "2026-11-25T04:46:37Z",
+  "last_sync": "2026-12-07T16:27:26Z",
   "assets": {
-    "LaTeXSnipper_3.4.0_linux_x86_64_cpu.tar.xz": "2026-11-25T04:45:37Z",
-    "LaTeXSnipper_3.4.0_macos_arm64_cpu.dmg": "2026-11-25T04:36:40Z",
-    "LaTeXSnipper_3.4.0_windows_x86_64_cpu.exe": "2026-11-25T04:43:45Z",
-    "LaTeXSnipper_3.4.0_linux_x86_64_gpu.tar.xz": "2026-11-25T04:46:37Z",
-    "LaTeXSnipperOffice_3.4.0_macos_arm64.dmg": "2026-11-25T04:34:35Z",
-    "LaTeXSnipperOffice_3.4.0_windows_x86_64.exe": "2026-11-25T04:34:32Z",
-    "LaTeXSnipper_3.4.0_windows_x86_64_gpu.exe": "2026-11-25T04:44:36Z"
+    "LaTeXSnipper_3.5.0_linux_x86_64_cpu.tar.xz": "2026-12-07T15:35:34Z",
+    "LaTeXSnipper_3.5.0_macos_arm64_cpu.dmg": "2026-12-07T16:27:26Z",
+    "LaTeXSnipper_3.5.0_windows_x86_64_cpu.exe": "2026-12-07T15:32:40Z",
+    "LaTeXSnipper_3.5.0_linux_x86_64_gpu.tar.xz": "2026-12-07T15:37:06Z",
+    "LaTeXSnipperOffice_3.5.0_macos_arm64.dmg": "2026-12-07T15:24:27Z",
+    "LaTeXSnipperOffice_3.5.0_windows_x86_64.exe": "2026-12-07T15:24:28Z",
+    "LaTeXSnipper_3.5.0_windows_x86_64_gpu.exe": "2026-12-07T15:33:30Z"
   },
   "last_manual_sha": "8ef1c1820fff0a6e461589540f32c65044970af7"
 }

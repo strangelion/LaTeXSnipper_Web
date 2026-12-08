@@ -2,10 +2,10 @@
   "$schema": "/schemas/release-manifest-v1.schema.json",
   "schemaVersion": 1,
   "product": "LaTeXSnipper Desktop",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "channel": "LTS",
-  "publishedAt": "2026-11-23T12:00:34Z",
-  "releaseNotesUrl": "https://github.com/SakuraMathcraft/LaTeXSnipper/releases/tag/v3.4.0-LTS",
+  "publishedAt": "2026-12-07T15:24:12Z",
+  "releaseNotesUrl": "https://github.com/SakuraMathcraft/LaTeXSnipper/releases/tag/v3.5.0-LTS",
   "assets": [
     {
       "id": "linux-amd64-cpu",
@@ -13,9 +13,9 @@
       "label": "Linux",
       "architecture": "x86_64",
       "requirements": "Linux x86_64 便携包（tar.xz）；可选依赖环境需要 Python >=3.10,<3.13",
-      "href": "/dl/LaTeXSnipper_3.4.0_linux_x86_64_cpu.tar.xz",
-      "sha256": "e7d39aa6ff9fc615d98c08a4dc9974a05946b679e9761161ac1eca6a11e6789e",
-      "size": "399.9 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_linux_x86_64_cpu.tar.xz",
+      "sha256": "9dfbb98bc78aca30b33e81ec60a4a8fc0fa689a584ed2163445258933d1ce24e",
+      "size": "400.0 MB",
       "edition": "cpu"
     },
     {
@@ -24,9 +24,9 @@
       "label": "macOS",
       "architecture": "Apple Silicon",
       "requirements": "macOS 14 或更高版本；截图需屏幕录制权限；可选依赖环境需要 Python >=3.10,<3.13",
-      "href": "/dl/LaTeXSnipper_3.4.0_macos_arm64_cpu.dmg",
-      "sha256": "8c349b104cb0f5381493e23e854df7c9fc5aca07cb2a0a46e8f5266827a0f3b5",
-      "size": "437.3 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_macos_arm64_cpu.dmg",
+      "sha256": "3fd6e8f45e283befaaf21332ac796e8a446693ce1d91028152be1a9a352343e8",
+      "size": "438.9 MB",
       "edition": "cpu"
     },
     {
@@ -35,9 +35,9 @@
       "label": "Windows",
       "architecture": "x86_64",
       "requirements": "Windows 10 / 11",
-      "href": "/dl/LaTeXSnipper_3.4.0_windows_x86_64_cpu.exe",
-      "sha256": "f02568c0029597f8c0816926041769800d77ca1920d78934ba54e94d5fb19e5e",
-      "size": "267.9 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_windows_x86_64_cpu.exe",
+      "sha256": "76c8c2d17d1574430e915c75cb30ae32e6e4069e8f8f4d27e58c68f6e874e186",
+      "size": "268.2 MB",
       "edition": "cpu"
     },
     {
@@ -46,8 +46,8 @@
       "label": "Linux",
       "architecture": "x86_64",
       "requirements": "Linux x86_64 便携包（tar.xz）；可选依赖环境需要 Python >=3.10,<3.13",
-      "href": "/dl/LaTeXSnipper_3.4.0_linux_x86_64_gpu.tar.xz",
-      "sha256": "a029f10937beacfd923770232392d59b918900976563440021893ca0741581ad",
+      "href": "/dl/LaTeXSnipper_3.5.0_linux_x86_64_gpu.tar.xz",
+      "sha256": "7f9ce05495c7abec9f6a9fb8b0f3be594388671cf2d03fb275a6abd37e09e812",
       "size": "1.8 GB",
       "edition": "gpu"
     },
@@ -57,8 +57,8 @@
       "label": "Desktop 配套 Office 插件（macOS）",
       "architecture": "arm64",
       "requirements": "Apple Silicon；macOS Word / PowerPoint（Office.js）",
-      "href": "/dl/LaTeXSnipperOffice_3.4.0_macos_arm64.dmg",
-      "sha256": "951f62ff2904e672d789b82553668d042259d64475ad30e0481f33b76d124a4b",
+      "href": "/dl/LaTeXSnipperOffice_3.5.0_macos_arm64.dmg",
+      "sha256": "60ab9aa558bf3082cfa0aef665a3bc253fe8c0ef9c120c947c6b254b9a320401",
       "size": "22.6 MB"
     },
     {
@@ -67,9 +67,9 @@
       "label": "Desktop 配套 Office 插件（Windows）",
       "architecture": "x86_64",
       "requirements": "Windows Word / PowerPoint；与 Desktop 同属 SakuraMathcraft/LaTeXSnipper",
-      "href": "/dl/LaTeXSnipperOffice_3.4.0_windows_x86_64.exe",
-      "sha256": "da761b7f34a87fda48b9fc7b179863ea554f5de35067bbdbec75b594516d96d1",
-      "size": "7.3 MB"
+      "href": "/dl/LaTeXSnipperOffice_3.5.0_windows_x86_64.exe",
+      "sha256": "cff8f544773b11436c3b2745d8c3c0652d389479496085e18780871bd28aa6d9",
+      "size": "7.2 MB"
     },
     {
       "id": "windows-x86_64-gpu",
@@ -77,8 +77,8 @@
       "label": "Windows",
       "architecture": "x86_64",
       "requirements": "Windows 10 / 11",
-      "href": "/dl/LaTeXSnipper_3.4.0_windows_x86_64_gpu.exe",
-      "sha256": "aa82b9355c0eec9f17f80cd3a8ac9158376ea3273f03c9bb9a68ff3989c0236e",
+      "href": "/dl/LaTeXSnipper_3.5.0_windows_x86_64_gpu.exe",
+      "sha256": "805c5fb9c43f68f48f845cecfc7906126107c772de9631f2b6a9b4624997ef6d",
       "size": "1.5 GB",
       "edition": "gpu"
     }

@@ -1,8 +1,8 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "channel": "LTS",
-  "publishedAt": "2026-11-23T12:00:34Z",
-  "releaseNotesUrl": "https://github.com/SakuraMathcraft/LaTeXSnipper/releases/tag/v3.4.0-LTS",
+  "publishedAt": "2026-12-07T15:24:12Z",
+  "releaseNotesUrl": "https://github.com/SakuraMathcraft/LaTeXSnipper/releases/tag/v3.5.0-LTS",
   "downloads": {
     "linux": {
       "id": "linux-amd64-cpu",
@@ -10,9 +10,9 @@
       "label": "Linux",
       "architecture": "x86_64",
       "requirements": "Linux x86_64 便携包（tar.xz）；可选依赖环境需要 Python >=3.10,<3.13",
-      "href": "/dl/LaTeXSnipper_3.4.0_linux_x86_64_cpu.tar.xz",
-      "sha256": "e7d39aa6ff9fc615d98c08a4dc9974a05946b679e9761161ac1eca6a11e6789e",
-      "size": "399.9 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_linux_x86_64_cpu.tar.xz",
+      "sha256": "9dfbb98bc78aca30b33e81ec60a4a8fc0fa689a584ed2163445258933d1ce24e",
+      "size": "400.0 MB",
       "edition": "cpu"
     },
     "macos": {
@@ -21,9 +21,9 @@
       "label": "macOS",
       "architecture": "Apple Silicon",
       "requirements": "macOS 14 或更高版本；截图需屏幕录制权限；可选依赖环境需要 Python >=3.10,<3.13",
-      "href": "/dl/LaTeXSnipper_3.4.0_macos_arm64_cpu.dmg",
-      "sha256": "8c349b104cb0f5381493e23e854df7c9fc5aca07cb2a0a46e8f5266827a0f3b5",
-      "size": "437.3 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_macos_arm64_cpu.dmg",
+      "sha256": "3fd6e8f45e283befaaf21332ac796e8a446693ce1d91028152be1a9a352343e8",
+      "size": "438.9 MB",
       "edition": "cpu"
     },
     "windows": {
@@ -32,9 +32,9 @@
       "label": "Windows",
       "architecture": "x86_64",
       "requirements": "Windows 10 / 11",
-      "href": "/dl/LaTeXSnipper_3.4.0_windows_x86_64_cpu.exe",
-      "sha256": "f02568c0029597f8c0816926041769800d77ca1920d78934ba54e94d5fb19e5e",
-      "size": "267.9 MB",
+      "href": "/dl/LaTeXSnipper_3.5.0_windows_x86_64_cpu.exe",
+      "sha256": "76c8c2d17d1574430e915c75cb30ae32e6e4069e8f8f4d27e58c68f6e874e186",
+      "size": "268.2 MB",
       "edition": "cpu"
     }
   }
